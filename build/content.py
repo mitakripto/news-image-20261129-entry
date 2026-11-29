@@ -12,9 +12,9 @@ HEROES = [
         "tag": "REPORTED", "scene": "spain", "banner": "350 SEATS - POLLS TO 20:00",
         "headline": "Spain votes in a snap election the far right may decide",
         "body": ("38.7 million voters choose 350 Congress seats; 176 make a "
-                 "majority. Sanchez called the vote on 5 October after "
-                 "parliament blocked his housing decrees. Final polls: "
-                 "PP 31.5%, Socialists 29%, Vox 18%."),
+                 "majority. Sanchez called the vote on 5 October. Final "
+                 "polls: PP 31.5%, Socialists 29%, Vox 18% - together the "
+                 "right is projected at 187-195 seats."),
         "why": "A PP-Vox win puts the far right in government for the first time since Franco.",
         "source": "EL PAIS - REUTERS",
         "bar": [("PP 31.5%", 31.5, "#1d4e89"), ("PSOE 29%", 29.0, "#c0272d"),
@@ -36,9 +36,9 @@ HEROES = [
         "place": "TAIPEI", "field": "ELECTION", "region": "EAST ASIA",
         "tag": "CONFIRMED", "scene": "taiwan", "banner": "KMT 11 - DPP 10",
         "headline": "Final count: KMT keeps Taipei, DPP doubles its map",
-        "body": ("The count finished overnight: KMT 11 of 22 posts, DPP 10, "
-                 "one independent. Chiang holds Taipei with 781,312 votes "
-                 "(53.7%); the DPP flips Taichung. The nuclear referendum "
+        "body": ("The count finished overnight: KMT 11 of 22 posts, DPP 10 "
+                 "(up from five in 2022), one independent. Chiang holds "
+                 "Taipei with 781,312 votes (53.7%). The nuclear referendum "
                  "passes, 7,434,677 to 4,557,768."),
         "why": "The 'nuclear-free homeland' policy ends; the DPP's best local night in a decade.",
         "source": "CEC FINAL TALLY - CNA",

@@ -120,11 +120,11 @@ def num_circle(x, y, n, r=10):
     text(x, y - 1, str(n), f, fill=(255, 255, 255), anchor="ma")
 
 
-def banner(x, y, w, label, right=None, size=10.5):
+def banner(x, y, w, label, right=None, size=10.5, left_pad=8):
     """Navy banner label across the bottom of a scene."""
     rect(x, y - 17, w, 17, fill=NAVY)
     if right:
-        text(x + 8, y - 14, label, F(SANS_B, size), fill=(255, 255, 255))
+        text(x + left_pad, y - 14, label, F(SANS_B, size), fill=(255, 255, 255))
         text(x + w - 8, y - 13.5, right, F(SANS_B, 8), fill=(196, 208, 224), anchor="ra")
     else:
         text(x + w / 2, y - 14.5, label, F(SANS_B, size), fill=(255, 255, 255), anchor="ma")
@@ -416,7 +416,8 @@ def hero_card(x, y, w, h, story, n):
 def mid_card(x, y, w, h, story, n):
     rect(x, y, w, h, fill=CARD, outline=LINE)
     sc_generic(story["scene"], x + 1, y + 1, w - 2, 30)
-    banner(x + 1, y + 31, w - 2, story["banner"], right=story["source"], size=9.5)
+    banner(x + 1, y + 31, w - 2, story["banner"], right=story["source"], size=9.5,
+           left_pad=27)
     num_circle(x + 13, y + 11, n, r=9)
     ty = y + 36
     text(x + 8, ty, f"{story['place']} - {story['field']}", F(SANS_B, 8.5), fill=RED)
