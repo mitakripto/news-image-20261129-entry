@@ -9,12 +9,10 @@
 HEROES = [
     {
         "place": "MADRID", "field": "ELECTION", "region": "EUROPE",
-        "tag": "REPORTED", "scene": "spain", "banner": "350 SEATS - POLLS TO 20:00",
+        "tag": "REPORTED", "scene": "spain", "banner": "RIGHT BLOC PROJECTED AT 187-195 SEATS",
         "headline": "Spain votes in a snap election the far right may decide",
         "body": ("38.7 million voters choose 350 Congress seats; 176 make a "
-                 "majority. Sanchez called the vote on 5 October. Final "
-                 "polls: PP 31.5%, Socialists 29%, Vox 18% - together the "
-                 "right is projected at 187-195 seats."),
+                 "majority. Final polls: PP 31.5%, Socialists 29%, Vox 18%."),
         "why": "A PP-Vox win puts the far right in government for the first time since Franco.",
         "source": "EL PAIS - REUTERS",
         "bar": [("PP 31.5%", 31.5, "#1d4e89"), ("PSOE 29%", 29.0, "#c0272d"),
@@ -26,8 +24,7 @@ HEROES = [
         "headline": "Iran says mines hit two more tankers off Hormuz",
         "body": ("The Revolutionary Guard says two tankers exploded on mines "
                  "near Khasab on Sunday morning; one is a supertanker with "
-                 "over 2 million barrels of crude. The ships are unnamed, the "
-                 "claim unverified; a third tanker burned Saturday night."),
+                 "over 2 million barrels of crude. Unnamed, unverified."),
         "why": "The Gulf's oil route is shut by war; every hull is a rumour until it is named.",
         "source": "IRGC - XINHUA",
         "bar": None,
@@ -36,10 +33,8 @@ HEROES = [
         "place": "TAIPEI", "field": "ELECTION", "region": "EAST ASIA",
         "tag": "CONFIRMED", "scene": "taiwan", "banner": "KMT 11 - DPP 10",
         "headline": "Final count: KMT keeps Taipei, DPP doubles its map",
-        "body": ("The count finished overnight: KMT 11 of 22 posts, DPP 10 "
-                 "(up from five in 2022), one independent. Chiang holds "
-                 "Taipei with 781,312 votes (53.7%). The nuclear referendum "
-                 "passes, 7,434,677 to 4,557,768."),
+        "body": ("Count finished overnight: KMT 11 of 22 posts, DPP 10, one "
+                 "independent. Chiang holds Taipei, 781,312 votes (53.7%)."),
         "why": "The 'nuclear-free homeland' policy ends; the DPP's best local night in a decade.",
         "source": "CEC FINAL TALLY - CNA",
         "bar": [("YES 7,434,677", 62.0, "#3f7a3a"), ("NO 4,557,768", 38.0, "#c0272d")],
@@ -119,12 +114,13 @@ MIDS = [
         "source": "ATP - DAVIS CUP",
     },
     {
-        "place": "KAMCHATKA", "field": "EARTHQUAKE", "region": "EAST ASIA",
-        "tag": "CONFIRMED", "scene": "kamchatka", "banner": "M6.7 AT 01:15",
-        "headline": "M6.7 quake strikes off Kamchatka in the night",
-        "body": ("At 01:15 local time, 191 km deep; about 260,000 people "
-                 "felt the shaking. Green alert, no tsunami."),
-        "source": "USGS",
+        "place": "CAPE CANAVERAL", "field": "SPACE", "region": "N. AMERICA",
+        "tag": "CONFIRMED", "scene": "cygnus", "banner": "CARGO RUN TO THE ISS",
+        "headline": "Cygnus freighter lifts off for the space station",
+        "body": ("Northrop Grumman's Cygnus cargo ship is on its way to "
+                 "the International Space Station with supplies and "
+                 "experiments for the crew."),
+        "source": "NASA",
     },
     {
         "place": "PIURA", "field": "CLIMATE", "region": "LATIN AM.",
@@ -148,9 +144,8 @@ BRIEFS = [
     ("Moscow", "1,246 Ukrainian drones downed, Russia claims (Reuters)", "E. EUROPE", "WAR"),
     ("Krasnodar", "Kyiv's drones hit a Russian refinery overnight (Reuters)", "E. EUROPE", "WAR"),
     ("Lusail", "Russell on Qatar GP pole, race tonight (FIA)", "MIDDLE EAST", "MOTOR RACING"),
-    ("Cape Canaveral", "Cygnus cargo ship lifts off for the space station (NASA)", "WORLD", "SPACE"),
+    ("Petropavlovsk", "M6.7 quake off Kamchatka at 01:15, no tsunami (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("Tirana", "protest toll rises to 47 injured (AP)", "E. EUROPE", "UNREST"),
-    ("Tbilisi", "two years of pro-EU protests marked (AFP)", "CAUCASUS", "PROTEST"),
     ("Naha", "M5.0 quake off Okinawa at 04:17 UTC (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("New Delhi", "delimitation: 307 new Lok Sabha seats, freeze to 2051 (NDTV)", "S. ASIA", "POLITICS"),
     ("Beijing", "China tests Taiwan landing tactics in coastal drills (Wire reports)", "EAST ASIA", "MILITARY"),
@@ -165,8 +160,6 @@ BRIEFS = [
     ("London", "UK net migration falls to its lowest since 1997 (UK gov)", "EUROPE", "MIGRATION"),
     ("Paris", "officials say far-right vigilantes inflamed unrest (NYT)", "EUROPE", "UNREST"),
     ("Geneva", "Gukesh-Sindarov game 4 drawn; match level 2-2 (The Hindu)", "EUROPE", "CHESS"),
-    ("Wellington", "NZ coalition one seat short, courts the centrists (Wire reports)", "OCEANIA", "POLITICS"),
-    ("San Jose", "Costa Rica bars UN rapporteur Albanese (Wire reports)", "LATIN AM.", "DIPLOMACY"),
     ("Honduras", "a bus plunges into a ravine, nine killed (AP)", "LATIN AM.", "ACCIDENT"),
     ("Queensland", "four teenagers die in a Lockyer Valley crash (ABC)", "OCEANIA", "ACCIDENT"),
     ("Sanaa", "Saudi strikes hit three cities, 13 hurt - Houthi media", "MIDDLE EAST", "WAR"),
@@ -200,17 +193,16 @@ TIMELINE = [
 ]
 
 DATE_CHECK = (
-    "CONFIRMED: official count or several outlets. OFFICIAL: an authority's own word. "
-    "REPORTED: one outlet or witnesses. CLAIM: one side's word, unverified. Left out as "
-    "other days' news: Thursday's Hormuz drone strike, Friday's Benghazi boat, Kenya's "
-    "verdict. Still to come, never guessed: Spain's result, the Davis Cup, the Qatar GP. "
-    "Scenes are drawings, not photographs."
+    "Left out, with real dates: the Hormuz drone strike (Thu 26 Nov); the Benghazi "
+    "boat and Kenya's verdict (Fri 27 Nov). Two drone numbers kept apart: Kyiv "
+    "counts 162 launched at Ukraine; Moscow claims 1,246 downed the other way. "
+    "Still to come, never guessed: Spain's result, the Davis Cup, the Qatar GP."
 )
 
 # Map pins for pictured stories 1..14: (x, y) on a 300x150 equirect-ish map.
 PINS = {
     1: (0.465, 0.29), 2: (0.575, 0.37), 3: (0.815, 0.43), 4: (0.885, 0.82),
     5: (0.550, 0.34), 6: (0.725, 0.48), 7: (0.685, 0.40), 8: (0.525, 0.24),
-    9: (0.555, 0.42), 10: (0.475, 0.26), 11: (0.485, 0.275), 12: (0.865, 0.17),
-    13: (0.235, 0.67), 14: (0.530, 0.385),
+    9: (0.555, 0.42), 10: (0.475, 0.26), 11: (0.485, 0.275), 12: (0.235, 0.33),
+    13: (0.240, 0.62), 14: (0.530, 0.385),
 }

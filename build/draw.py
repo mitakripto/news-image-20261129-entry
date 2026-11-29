@@ -167,6 +167,11 @@ def sc_spain(x, y, w, h):
     line(x + w * 0.08 + 8, y + h - 33, x + w * 0.08 + 44, y + h - 33, fill=NAVY, width=2)
     line(x + w * 0.08 + 20, y + h - 40, x + w * 0.08 + 27, y + h - 30, fill=RED, width=2.5)
     line(x + w * 0.08 + 27, y + h - 30, x + w * 0.08 + 40, y + h - 44, fill=RED, width=2.5)
+    for i, vx in enumerate([0.76, 0.83, 0.90]):
+        hx = x + w * vx
+        ellipse(hx + 5, y + h - 34, 5, 5, fill=NAVY)
+        rect(hx, y + h - 29, 10, 13, fill=[NAVY2, RED, GREEN][i])
+
 
 
 def sc_hormuz(x, y, w, h):
@@ -177,7 +182,13 @@ def sc_hormuz(x, y, w, h):
     poly([(hx, y + h * 0.62), (hx + w * 0.52, y + h * 0.62), (hx + w * 0.46, y + h * 0.78),
           (hx + 6, y + h * 0.78)], fill=(38, 44, 54))
     rect(hx + w * 0.36, y + h * 0.47, w * 0.09, h * 0.15, fill=(238, 232, 214))
-    rect(hx + 8, y + h * 0.53, w * 0.30, 7, fill=(150, 60, 50))
+    for ci, ccol in enumerate([(70, 110, 160), (190, 90, 50), (80, 140, 90), (200, 160, 60)]):
+        rect(hx + 10 + ci * 17, y + h * 0.50, 15, 6, fill=ccol)
+        rect(hx + 10 + (ci % 3) * 17, y + h * 0.545, 15, 6, fill=ccol)
+    for wi in range(5):
+        wx = x + 12 + wi * (w / 5)
+        poly([(wx, y + h * 0.86), (wx + 9, y + h * 0.80), (wx + 18, y + h * 0.86),
+              (wx + 9, y + h * 0.90)], fill=(120, 170, 200))
     poly([(hx + w * 0.44, y + h * 0.47), (hx + w * 0.47, y + h * 0.30),
           (hx + w * 0.50, y + h * 0.47)], fill=(230, 110, 40))
     mx, my = x + w * 0.80, y + h * 0.70
@@ -198,6 +209,10 @@ def sc_taiwan(x, y, w, h):
     line(x + w * 0.10 + 23, y + h - 19, x + w * 0.10 + 44, y + h - 40, fill=RED, width=3)
     for i, c in enumerate([(29, 78, 137), (63, 122, 58), (29, 78, 137), (179, 39, 30)]):
         ellipse(x + w * 0.68 + i * 20, y + h - 30, 6, 9, fill=c)
+    for i, bh in enumerate([30, 42, 24, 36]):
+        rect(x + 8 + i * 16, y + h - 14 - bh, 12, bh, fill=NAVY2)
+        rect(x + 11 + i * 16, y + h - 14 - bh + 5, 3, 4, fill=(240, 220, 150))
+        rect(x + 11 + i * 16, y + h - 14 - bh + 13, 3, 4, fill=(240, 220, 150))
 
 
 def sc_generic(kind, x, y, w, h):
@@ -261,6 +276,16 @@ def sc_generic(kind, x, y, w, h):
         rect(x + 22, y + h - 20, 26, 13, fill=(238, 220, 180), outline=NAVY)
         rect(x + w - 52, y + h - 17, 24, 10, fill=(238, 220, 180), outline=NAVY)
         rect(x, y + h - 8, w, 8, fill=(110, 160, 200))
+    elif kind == "cygnus":
+        rect(x, y, w, h, fill=(24, 34, 58))
+        for i in range(9):
+            ellipse(x + 14 + i * 24, y + 6 + (i % 4) * 4, 1.5, 1.5, fill=(255, 255, 255))
+        poly([(cx - 6, y + 6), (cx + 6, y + 6), (cx + 4, y + h - 16), (cx - 4, y + h - 16)],
+             fill=(238, 232, 214))
+        ellipse(cx, y + 13, 3, 3, fill=NAVY)
+        poly([(cx - 4, y + h - 16), (cx, y + h - 4), (cx + 4, y + h - 16)], fill=(230, 130, 30))
+        rect(x + 16, y + h - 10, 22, 5, fill=NAVY2)
+        rect(x + w - 40, y + h - 13, 24, 8, fill=NAVY2)
     elif kind == "gaza":
         rect(x + 18, y + 10, 40, h - 16, fill=(238, 232, 214), outline=NAVY)
         rect(x + 33, y + 15, 10, 16, fill=(198, 40, 45))
@@ -306,15 +331,9 @@ def in_land(px, py):
 
 
 def draw_map(x, y, w, h):
-    rect(x, y, w, h, fill=(238, 243, 246), outline=LINE)
-    step = 7
-    nx = int(w / step)
-    ny = int(h / step)
-    for i in range(nx):
-        for j in range(ny):
-            px, py = (i + 0.5) / nx, (j + 0.5) / ny
-            if in_land(px, py):
-                ellipse(x + px * w, y + py * h, 1.5, 1.5, fill=(168, 178, 160))
+    rect(x, y, w, h, fill=NAVY2, outline=LINE)
+    for shape in LAND:
+        poly([(x + fx * w, y + fy * h) for fx, fy in shape], fill=SAND)
     for n, (fx, fy) in PINS.items():
         px, py = x + fx * w, y + fy * h
         ellipse(px, py, 7.5, 7.5, fill=RED, outline=(255, 255, 255), width=1.2)
@@ -396,30 +415,33 @@ def header(total, regions, fields):
 
 def hero_card(x, y, w, h, story, n):
     rect(x, y, w, h, fill=CARD, outline=LINE)
-    HERO_SCENES[story["scene"]](x + 1, y + 1, w - 2, 96)
-    banner(x + 1, y + 97, w - 2, story["banner"], right=story["source"], size=10.5)
+    HERO_SCENES[story["scene"]](x + 1, y + 1, w - 2, 110)
+    banner(x + 1, y + 111, w - 2, story["banner"], right=story["source"], size=10)
     num_circle(x + 15, y + 14, n, r=11)
-    ty = y + 104
+    ty = y + 116
     text(x + 10, ty, f"{story['place']} - {story['field']}", F(SANS_B, 10), fill=RED)
     tag_chip(x + w - 10 - (tw(story["tag"], F(SANS_B, 8.5)) + 10), ty - 2, story["tag"])
     ty += 15
-    ty = para(x + 10, ty, story["headline"], F(SERIF_B, 19), w - 20, 21, max_lines=2)
-    ty += 1
-    ty = para(x + 10, ty, story["body"], F(SANS, 10.5), w - 20, 13,
-              max_lines=5 if not story.get("bar") else 4)
+    ty = para(x + 10, ty, story["headline"], F(SERIF_B, 19), w - 20, 20, max_lines=2)
+    ty += 2
+    text(x + 10, ty, "WHY IT MATTERS", F(SANS_B, 7.5), fill=RED)
+    ty = para(x + 10, ty + 9, story["why"], F(SERIF_I, 11), w - 20, 12.5,
+              fill=RED, max_lines=2)
+    ty += 3
+    para(x + 10, ty, story["body"], F(SANS, 9.5), w - 20, 12, max_lines=3)
     if story.get("bar"):
-        bar_graphic(x + 10, y + h - 34, w - 20, story["bar"])
+        bar_graphic(x + 10, y + h - 26, w - 20, story["bar"])
     else:
         text(x + 10, y + h - 14, "SOURCES: " + story["source"], F(SANS_B, 8), fill=MUTED)
 
 
 def mid_card(x, y, w, h, story, n):
     rect(x, y, w, h, fill=CARD, outline=LINE)
-    sc_generic(story["scene"], x + 1, y + 1, w - 2, 30)
-    banner(x + 1, y + 31, w - 2, story["banner"], right=story["source"], size=9.5,
+    sc_generic(story["scene"], x + 1, y + 1, w - 2, 42)
+    banner(x + 1, y + 43, w - 2, story["banner"], right=story["source"], size=9.5,
            left_pad=27)
     num_circle(x + 13, y + 11, n, r=9)
-    ty = y + 36
+    ty = y + 48
     text(x + 8, ty, f"{story['place']} - {story['field']}", F(SANS_B, 8.5), fill=RED)
     tag_chip(x + w - 8 - (tw(story["tag"], F(SANS_B, 8.5)) + 10), ty - 2, story["tag"])
     ty += 12
@@ -445,18 +467,22 @@ def briefs_and_footer(y):
                 break
             place, txt, region, field = BRIEFS[idx]
             n = len(HEROES) + len(MIDS) + idx + 1
-            yy = top + r * 11.8
+            yy = top + r * 10.9
             text(cx, yy, f"{n}", f_num, fill=RED)
             s = f"{place}: {txt}"
             fs = f_txt
             while tw(s, fs) > colw - 26 and fs.size > 7 * S:
                 fs = ImageFont.truetype(SANS, fs.size - S)
             text(cx + 20, yy, s, fs)
-    fy = top + per * 11.8 + 7
+    fy = top + per * 10.9 + 5
     rect(14, fy, 996, 1024 - fy - 10, fill=(255, 253, 246), outline=RED, width=1.2)
     text(22, fy + 5, "DATE CHECK - HOW WE KNOW, AND WHAT WE LEFT OUT",
          F(SANS_B, 9.5), fill=RED)
-    para(22, fy + 18, DATE_CHECK, F(SANS, 8.5), 980, 11)
+    px = 468
+    for lab in ["CONFIRMED", "OFFICIAL", "REPORTED", "CLAIM", "TODAY"]:
+        px += tag_chip(px, fy + 4, lab) + 5
+    text(px + 3, fy + 6.5, "= the tag on every card", F(SANS_I, 8.5), fill=MUTED)
+    para(22, fy + 19, DATE_CHECK, F(SANS, 8.5), 980, 10.5)
     return fy
 
 
@@ -465,10 +491,10 @@ def main():
     y = header(total, regions, fields)
     hw = (996 - 16) / 3
     for i, story in enumerate(HEROES):
-        hero_card(14 + i * (hw + 8), y, hw, 246, story, i + 1)
-    y += 254
+        hero_card(14 + i * (hw + 8), y, hw, 258, story, i + 1)
+    y += 266
     mw = (996 - 24) / 4
-    mh = 110
+    mh = 118
     for r in range(2):
         for c in range(4):
             idx = r * 4 + c
@@ -483,7 +509,7 @@ def main():
     text(mx + 8, y + 4, "WHERE IT HAPPENED", F(SANS_B, 9), fill=NAVY)
     text(mx + 8, y + 15, "pins = pictured stories 1-14", F(SANS_I, 8), fill=MUTED)
     draw_map(mx + 6, y + 27, mw - 12, mh - 33)
-    y += mh + 8
+    y += mh + 5
     briefs_and_footer(y)
     out = img.resize((1024, 1024), Image.LANCZOS)
     out = out.quantize(colors=256, method=Image.MEDIANCUT)
