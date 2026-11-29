@@ -467,14 +467,14 @@ def briefs_and_footer(y):
                 break
             place, txt, region, field = BRIEFS[idx]
             n = len(HEROES) + len(MIDS) + idx + 1
-            yy = top + r * 10.9
+            yy = top + r * 10.4
             text(cx, yy, f"{n}", f_num, fill=RED)
             s = f"{place}: {txt}"
             fs = f_txt
             while tw(s, fs) > colw - 26 and fs.size > 7 * S:
                 fs = ImageFont.truetype(SANS, fs.size - S)
             text(cx + 20, yy, s, fs)
-    fy = top + per * 10.9 + 5
+    fy = top + per * 10.4 + 3
     rect(14, fy, 996, 1024 - fy - 10, fill=(255, 253, 246), outline=RED, width=1.2)
     text(22, fy + 5, "DATE CHECK - HOW WE KNOW, AND WHAT WE LEFT OUT",
          F(SANS_B, 9.5), fill=RED)

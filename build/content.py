@@ -114,7 +114,7 @@ MIDS = [
         "source": "ATP - DAVIS CUP",
     },
     {
-        "place": "CAPE CANAVERAL", "field": "SPACE", "region": "N. AMERICA",
+        "place": "CAPE CANAVERAL", "field": "SPACE", "region": "WORLD",
         "tag": "CONFIRMED", "scene": "cygnus", "banner": "CARGO RUN TO THE ISS",
         "headline": "Cygnus freighter lifts off for the space station",
         "body": ("Northrop Grumman's Cygnus cargo ship is on its way to "
@@ -146,6 +146,7 @@ BRIEFS = [
     ("Lusail", "Russell on Qatar GP pole, race tonight (FIA)", "MIDDLE EAST", "MOTOR RACING"),
     ("Petropavlovsk", "M6.7 quake off Kamchatka at 01:15, no tsunami (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("Tirana", "protest toll rises to 47 injured (AP)", "E. EUROPE", "UNREST"),
+    ("Tbilisi", "two years of pro-EU protests marked (AFP)", "CAUCASUS", "PROTEST"),
     ("Naha", "M5.0 quake off Okinawa at 04:17 UTC (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("New Delhi", "delimitation: 307 new Lok Sabha seats, freeze to 2051 (NDTV)", "S. ASIA", "POLITICS"),
     ("Beijing", "China tests Taiwan landing tactics in coastal drills (Wire reports)", "EAST ASIA", "MILITARY"),
@@ -160,6 +161,8 @@ BRIEFS = [
     ("London", "UK net migration falls to its lowest since 1997 (UK gov)", "EUROPE", "MIGRATION"),
     ("Paris", "officials say far-right vigilantes inflamed unrest (NYT)", "EUROPE", "UNREST"),
     ("Geneva", "Gukesh-Sindarov game 4 drawn; match level 2-2 (The Hindu)", "EUROPE", "CHESS"),
+    ("Wellington", "NZ coalition one seat short, courts the centrists (Wire reports)", "OCEANIA", "POLITICS"),
+    ("San Jose", "Costa Rica bars UN rapporteur Albanese (Wire reports)", "LATIN AM.", "DIPLOMACY"),
     ("Honduras", "a bus plunges into a ravine, nine killed (AP)", "LATIN AM.", "ACCIDENT"),
     ("Queensland", "four teenagers die in a Lockyer Valley crash (ABC)", "OCEANIA", "ACCIDENT"),
     ("Sanaa", "Saudi strikes hit three cities, 13 hurt - Houthi media", "MIDDLE EAST", "WAR"),
@@ -193,10 +196,10 @@ TIMELINE = [
 ]
 
 DATE_CHECK = (
-    "Left out, with real dates: the Hormuz drone strike (Thu 26 Nov); the Benghazi "
-    "boat and Kenya's verdict (Fri 27 Nov). Two drone numbers kept apart: Kyiv "
-    "counts 162 launched at Ukraine; Moscow claims 1,246 downed the other way. "
-    "Still to come, never guessed: Spain's result, the Davis Cup, the Qatar GP."
+    "Left out, dated: the Hormuz drone strike (Thu 26 Nov); the Benghazi boat and "
+    "Kenya's verdict (Fri 27 Nov). Two drone numbers kept apart: Kyiv counts 162 "
+    "launched at Ukraine; Moscow claims 1,246 downed the other way. Still to come, "
+    "never guessed: Spain's result, the Davis Cup, the Qatar GP."
 )
 
 # Map pins for pictured stories 1..14: (x, y) on a 300x150 equirect-ish map.
