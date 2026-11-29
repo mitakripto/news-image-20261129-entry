@@ -9,14 +9,16 @@
 HEROES = [
     {
         "place": "MADRID", "field": "ELECTION", "region": "EUROPE",
-        "tag": "REPORTED", "scene": "spain", "banner": "RIGHT BLOC PROJECTED AT 187-195 SEATS",
-        "headline": "Spain votes in a snap election the far right may decide",
-        "body": ("38.7 million voters choose 350 Congress seats; 176 make a "
-                 "majority. Final polls: PP 31.5%, Socialists 29%, Vox 18%."),
-        "why": "A PP-Vox win puts the far right in government for the first time since Franco.",
-        "source": "EL PAIS - REUTERS",
-        "bar": [("PP 31.5%", 31.5, "#1d4e89"), ("PSOE 29%", 29.0, "#c0272d"),
-                ("Vox 18%", 18.0, "#3f7a3a"), ("others", 21.5, "#b9ac93")],
+        "tag": "OFFICIAL", "scene": "spain", "banner": "PP + VOX CLEAR 176 - RIGHT WINS",
+        "headline": "Feijoo's PP takes most seats; Sanchez concedes",
+        "body": ("Provisional count (97.6% in): PP 128-133, Socialists "
+                 "110-116, Vox 63-64 - double its 2023 haul. Turnout 69.9%; "
+                 "final count Dec 4-7."),
+        "why": "Vox stands at government's door for the first time since Franco; Feijoo must now bargain over cabinet seats.",
+        "source": "INTERIOR MINISTRY - REUTERS",
+        "bar": [("PP ~130", 130, "#1d4e89"), ("PSOE ~113", 113, "#c0272d"),
+                ("Vox ~63", 63, "#3f7a3a"), ("FA ~22", 22, "#7a4a9e"),
+                ("others", 22, "#b9ac93")],
     },
     {
         "place": "STRAIT OF HORMUZ", "field": "WAR", "region": "MIDDLE EAST",
@@ -106,12 +108,12 @@ MIDS = [
     },
     {
         "place": "BOLOGNA", "field": "TENNIS", "region": "EUROPE",
-        "tag": "TODAY", "scene": "bologna", "banner": "FINAL TODAY",
-        "headline": "Spain face Italy in today's Davis Cup final",
-        "body": ("Alcaraz led Spain past Britain 2-0 in the semi-final; "
-                 "hosts Italy chase a fourth straight title in Bologna, "
-                 "unbeaten in the cup for 1,172 days."),
-        "source": "ATP - DAVIS CUP",
+        "tag": "REPORTED", "scene": "bologna", "banner": "ITALY LEAD THE FINAL 1-0",
+        "headline": "Musetti puts Italy one win from a fourth straight Davis Cup",
+        "body": ("Musetti beat Jodar 6-7(4) 6-2 6-1 in the opener. Alcaraz "
+                 "faced Cobolli in the second singles late Sunday; Spain "
+                 "needed both rubbers left to stop the hosts."),
+        "source": "REUTERS - DAVIS CUP",
     },
     {
         "place": "CAPE CANAVERAL", "field": "SPACE", "region": "WORLD",
@@ -143,7 +145,7 @@ MIDS = [
 BRIEFS = [
     ("Moscow", "1,246 Ukrainian drones downed, Russia claims (Reuters)", "E. EUROPE", "WAR"),
     ("Krasnodar", "Kyiv's drones hit a Russian refinery overnight (Reuters)", "E. EUROPE", "WAR"),
-    ("Lusail", "Russell on Qatar GP pole, race tonight (FIA)", "MIDDLE EAST", "MOTOR RACING"),
+    ("Lusail", "Antonelli wins the Qatar GP, his 10th win of 2026; Russell 2nd after debris damage, Piastri 3rd (Reuters)", "MIDDLE EAST", "MOTOR RACING"),
     ("Petropavlovsk", "M6.7 quake off Kamchatka at 01:15, no tsunami (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("Tirana", "protest toll rises to 47 injured (AP)", "E. EUROPE", "UNREST"),
     ("Tbilisi", "two years of pro-EU protests marked (AFP)", "CAUCASUS", "PROTEST"),
@@ -177,10 +179,10 @@ BRIEFS = [
 ]
 
 NUMBERS = [
-    ("38.7M", "Spaniards vote today"),
+    ("191-197", "PP + Vox seats on the count"),
     ("7,434,677", "yes votes, Taiwan referendum"),
     ("11 of 22", "Taiwan posts taken by the KMT"),
-    ("10 - 110", "dead and hurt in Kunar"),
+    ("10 / 110", "dead / hurt in Kunar"),
     ("21", "killed at the Myanmar wedding"),
     ("6.7", "magnitude, Kamchatka quake"),
 ]
@@ -188,24 +190,27 @@ NUMBERS = [
 TIMELINE = [
     ("00:30", "Taiwan final count in"),
     ("01:15", "Kamchatka M6.7"),
-    ("04:17", "Okinawa M5.0"),
     ("08:00", "Spain's polls open"),
     ("14:00", "Davis Cup final"),
     ("16:00", "Qatar Grand Prix"),
     ("19:00", "Spain's polls close"),
+    ("21:00", "Spain: PP first"),
+    ("23:30", "Antonelli wins Qatar"),
 ]
 
 DATE_CHECK = (
     "Left out, dated: the Hormuz drone strike (Thu 26 Nov); the Benghazi boat and "
-    "Kenya's verdict (Fri 27 Nov). Two drone numbers kept apart: Kyiv counts 162 "
-    "launched at Ukraine; Moscow claims 1,246 downed the other way. Still to come, "
-    "never guessed: Spain's result, the Davis Cup, the Qatar GP."
+    "Kenya's verdict (Fri 27 Nov). Drone numbers kept apart: Kyiv counts 162 "
+    "launched at Ukraine; Moscow claims 1,246 downed the other way. Spain's count "
+    "is provisional at 97.6%; the Davis Cup final ran past press time. Tags: "
+    "CONFIRMED = official count or several outlets; OFFICIAL = an authority's "
+    "own word; REPORTED = one outlet or witnesses; CLAIM = one side's word."
 )
 
 # Map pins for pictured stories 1..14: (x, y) on a 300x150 equirect-ish map.
 PINS = {
-    1: (0.465, 0.29), 2: (0.575, 0.37), 3: (0.815, 0.43), 4: (0.885, 0.82),
-    5: (0.550, 0.34), 6: (0.725, 0.48), 7: (0.685, 0.40), 8: (0.525, 0.24),
-    9: (0.555, 0.42), 10: (0.475, 0.26), 11: (0.485, 0.275), 12: (0.235, 0.33),
-    13: (0.240, 0.62), 14: (0.530, 0.385),
+    1: (0.478, 0.300), 2: (0.678, 0.330), 3: (0.838, 0.361), 4: (0.885, 0.740),
+    5: (0.578, 0.305), 6: (0.771, 0.378), 7: (0.700, 0.285), 8: (0.578, 0.185),
+    9: (0.648, 0.408), 10: (0.508, 0.205), 11: (0.548, 0.245), 12: (0.270, 0.335),
+    13: (0.262, 0.545), 14: (0.618, 0.360),
 }

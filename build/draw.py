@@ -208,7 +208,9 @@ def sc_taiwan(x, y, w, h):
     line(x + w * 0.10 + 12, y + h - 30, x + w * 0.10 + 23, y + h - 19, fill=RED, width=3)
     line(x + w * 0.10 + 23, y + h - 19, x + w * 0.10 + 44, y + h - 40, fill=RED, width=3)
     for i, c in enumerate([(29, 78, 137), (63, 122, 58), (29, 78, 137), (179, 39, 30)]):
-        ellipse(x + w * 0.68 + i * 20, y + h - 30, 6, 9, fill=c)
+        vx = x + w * 0.68 + i * 20
+        ellipse(vx, y + h - 32, 4.5, 4.5, fill=(238, 205, 170))
+        rect(vx - 5, y + h - 27, 10, 13, fill=c)
     for i, bh in enumerate([30, 42, 24, 36]):
         rect(x + 8 + i * 16, y + h - 14 - bh, 12, bh, fill=NAVY2)
         rect(x + 11 + i * 16, y + h - 14 - bh + 5, 3, 4, fill=(240, 220, 150))
@@ -264,7 +266,16 @@ def sc_generic(kind, x, y, w, h):
         rect(x + 14, y + 5, w - 28, h - 10, fill=(178, 84, 52))
         line(cx, y + 5, cx, y + h - 5, fill=(255, 255, 255), width=1.5)
         line(x + 14, cy, x + w - 14, cy, fill=(255, 255, 255), width=1)
+        rect(x + 14, cy - 2.5, w - 28, 5, fill=(24, 34, 58))
         ellipse(x + w - 42, y + 9, 4.5, 4.5, fill=(214, 226, 90))
+        # Davis Cup trophy, left of the court
+        gx = x + 34
+        poly([(gx - 9, y + 8), (gx + 9, y + 8), (gx + 6, y + 20), (gx - 6, y + 20)],
+             fill=(232, 184, 75), outline=(150, 110, 30))
+        ellipse(gx - 12, y + 12, 4, 6, outline=(150, 110, 30), width=1.6)
+        ellipse(gx + 12, y + 12, 4, 6, outline=(150, 110, 30), width=1.6)
+        rect(gx - 2, y + 20, 4, 5, fill=(150, 110, 30))
+        rect(gx - 7, y + 25, 14, 3.5, fill=(150, 110, 30))
     elif kind == "kamchatka":
         poly([(x + 20, y + h - 6), (cx, y + 6), (x + w - 20, y + h - 6)], fill=(110, 100, 92))
         poly([(cx - 9, y + 15), (cx, y + 6), (cx + 9, y + 15), (cx + 3, y + 18),
@@ -300,18 +311,31 @@ HERO_SCENES = {"spain": sc_spain, "hormuz": sc_hormuz, "taiwan": sc_taiwan}
 
 # ---------------------------------------------------------------- map
 LAND = [
-    [(0.02, 0.20), (0.09, 0.09), (0.19, 0.06), (0.26, 0.11), (0.285, 0.20),
-     (0.25, 0.29), (0.265, 0.37), (0.21, 0.41), (0.165, 0.35), (0.10, 0.37), (0.05, 0.30)],
-    [(0.235, 0.45), (0.30, 0.43), (0.335, 0.51), (0.315, 0.63), (0.275, 0.79),
-     (0.245, 0.72), (0.225, 0.56)],
-    [(0.435, 0.33), (0.52, 0.285), (0.585, 0.335), (0.575, 0.46), (0.535, 0.61),
-     (0.50, 0.73), (0.46, 0.67), (0.44, 0.49)],
-    [(0.435, 0.13), (0.50, 0.07), (0.565, 0.10), (0.575, 0.20), (0.52, 0.285),
-     (0.465, 0.27), (0.44, 0.20)],
-    [(0.565, 0.09), (0.70, 0.05), (0.86, 0.09), (0.905, 0.21), (0.85, 0.30),
-     (0.815, 0.41), (0.75, 0.52), (0.705, 0.45), (0.65, 0.50), (0.605, 0.40),
-     (0.575, 0.26), (0.56, 0.16)],
-    [(0.825, 0.63), (0.90, 0.60), (0.925, 0.68), (0.875, 0.75), (0.83, 0.71)],
+    # North America
+    [(0.03, 0.30), (0.06, 0.16), (0.13, 0.10), (0.20, 0.12), (0.235, 0.20),
+     (0.22, 0.30), (0.245, 0.36), (0.225, 0.44), (0.20, 0.40), (0.16, 0.44),
+     (0.10, 0.40), (0.05, 0.38)],
+    # South America
+    [(0.215, 0.50), (0.26, 0.47), (0.295, 0.53), (0.285, 0.66), (0.26, 0.85),
+     (0.235, 0.90), (0.22, 0.70), (0.205, 0.58)],
+    # Europe
+    [(0.455, 0.30), (0.465, 0.16), (0.50, 0.10), (0.545, 0.13), (0.56, 0.22),
+     (0.545, 0.30), (0.52, 0.36), (0.49, 0.33), (0.465, 0.36)],
+    # Africa
+    [(0.465, 0.40), (0.51, 0.37), (0.565, 0.40), (0.585, 0.50), (0.565, 0.66),
+     (0.535, 0.80), (0.50, 0.78), (0.475, 0.60), (0.46, 0.48)],
+    # Asia
+    [(0.56, 0.14), (0.64, 0.08), (0.78, 0.07), (0.90, 0.12), (0.925, 0.22),
+     (0.88, 0.32), (0.83, 0.36), (0.80, 0.46), (0.75, 0.52), (0.71, 0.44),
+     (0.66, 0.47), (0.615, 0.40), (0.575, 0.30), (0.56, 0.22)],
+    # Maritime SE Asia
+    [(0.755, 0.56), (0.79, 0.54), (0.80, 0.60), (0.765, 0.62)],
+    [(0.815, 0.58), (0.845, 0.57), (0.85, 0.63), (0.82, 0.64)],
+    # Australia
+    [(0.815, 0.68), (0.87, 0.65), (0.905, 0.70), (0.885, 0.82), (0.83, 0.83),
+     (0.81, 0.75)],
+    # New Zealand
+    [(0.925, 0.86), (0.945, 0.84), (0.95, 0.89), (0.93, 0.91)],
 ]
 
 
@@ -336,8 +360,8 @@ def draw_map(x, y, w, h):
         poly([(x + fx * w, y + fy * h) for fx, fy in shape], fill=SAND)
     for n, (fx, fy) in PINS.items():
         px, py = x + fx * w, y + fy * h
-        ellipse(px, py, 7.5, 7.5, fill=RED, outline=(255, 255, 255), width=1.2)
-        f = F(SANS_B, 8 if n < 10 else 7)
+        ellipse(px, py, 5.6, 5.6, fill=RED, outline=(255, 255, 255), width=1.1)
+        f = F(SANS_B, 6.8 if n < 10 else 6)
         text(px, py - 0.5, str(n), f, fill=(255, 255, 255), anchor="ma")
 
 
@@ -366,8 +390,8 @@ def header(total, regions, fields):
              f"{len(fields)} FIELDS - EVERY ONE FROM TODAY")
     text(1010, 7.5, right, F(SANS_B, 10), fill=(255, 255, 255), anchor="ra")
     text(512, 33, "Sunday 29 November 2026", F(SERIF_B, 52), anchor="ma")
-    text(512, 92, "Spain votes - Iran says tankers hit mines off Hormuz - "
-                  "Taiwan's final count - and Israel's unity talks collapse",
+    text(512, 92, "Spain's right wins a majority - Iran says tankers hit mines "
+                  "off Hormuz - Taiwan's final count - Israel's unity talks collapse",
          F(SERIF_I, 15), fill=RED, anchor="ma")
     # numbers strip
     y = 112
@@ -481,7 +505,7 @@ def briefs_and_footer(y):
     px = 468
     for lab in ["CONFIRMED", "OFFICIAL", "REPORTED", "CLAIM", "TODAY"]:
         px += tag_chip(px, fy + 4, lab) + 5
-    text(px + 3, fy + 6.5, "= the tag on every card", F(SANS_I, 8.5), fill=MUTED)
+    text(px + 3, fy + 6.5, "= defined below", F(SANS_I, 8.5), fill=MUTED)
     para(22, fy + 19, DATE_CHECK, F(SANS, 8.5), 980, 10.5)
     return fy
 
