@@ -208,9 +208,7 @@ def sc_taiwan(x, y, w, h):
     line(x + w * 0.10 + 12, y + h - 30, x + w * 0.10 + 23, y + h - 19, fill=RED, width=3)
     line(x + w * 0.10 + 23, y + h - 19, x + w * 0.10 + 44, y + h - 40, fill=RED, width=3)
     for i, c in enumerate([(29, 78, 137), (63, 122, 58), (29, 78, 137), (179, 39, 30)]):
-        vx = x + w * 0.68 + i * 20
-        ellipse(vx, y + h - 32, 4.5, 4.5, fill=(238, 205, 170))
-        rect(vx - 5, y + h - 27, 10, 13, fill=c)
+        ellipse(x + w * 0.68 + i * 20, y + h - 30, 6, 9, fill=c)
     for i, bh in enumerate([30, 42, 24, 36]):
         rect(x + 8 + i * 16, y + h - 14 - bh, 12, bh, fill=NAVY2)
         rect(x + 11 + i * 16, y + h - 14 - bh + 5, 3, 4, fill=(240, 220, 150))
@@ -266,16 +264,7 @@ def sc_generic(kind, x, y, w, h):
         rect(x + 14, y + 5, w - 28, h - 10, fill=(178, 84, 52))
         line(cx, y + 5, cx, y + h - 5, fill=(255, 255, 255), width=1.5)
         line(x + 14, cy, x + w - 14, cy, fill=(255, 255, 255), width=1)
-        rect(x + 14, cy - 2.5, w - 28, 5, fill=(24, 34, 58))
         ellipse(x + w - 42, y + 9, 4.5, 4.5, fill=(214, 226, 90))
-        # Davis Cup trophy, left of the court
-        gx = x + 34
-        poly([(gx - 9, y + 8), (gx + 9, y + 8), (gx + 6, y + 20), (gx - 6, y + 20)],
-             fill=(232, 184, 75), outline=(150, 110, 30))
-        ellipse(gx - 12, y + 12, 4, 6, outline=(150, 110, 30), width=1.6)
-        ellipse(gx + 12, y + 12, 4, 6, outline=(150, 110, 30), width=1.6)
-        rect(gx - 2, y + 20, 4, 5, fill=(150, 110, 30))
-        rect(gx - 7, y + 25, 14, 3.5, fill=(150, 110, 30))
     elif kind == "kamchatka":
         poly([(x + 20, y + h - 6), (cx, y + 6), (x + w - 20, y + h - 6)], fill=(110, 100, 92))
         poly([(cx - 9, y + 15), (cx, y + 6), (cx + 9, y + 15), (cx + 3, y + 18),
@@ -377,8 +366,8 @@ def header(total, regions, fields):
              f"{len(fields)} FIELDS - EVERY ONE FROM TODAY")
     text(1010, 7.5, right, F(SANS_B, 10), fill=(255, 255, 255), anchor="ra")
     text(512, 33, "Sunday 29 November 2026", F(SERIF_B, 52), anchor="ma")
-    text(512, 92, "Spain's right wins a majority - Iran says tankers hit mines "
-                  "off Hormuz - Taiwan's final count - Israel's unity talks collapse",
+    text(512, 92, "Spain votes - Iran says tankers hit mines off Hormuz - "
+                  "Taiwan's final count - and Israel's unity talks collapse",
          F(SERIF_I, 15), fill=RED, anchor="ma")
     # numbers strip
     y = 112
@@ -492,7 +481,7 @@ def briefs_and_footer(y):
     px = 468
     for lab in ["CONFIRMED", "OFFICIAL", "REPORTED", "CLAIM", "TODAY"]:
         px += tag_chip(px, fy + 4, lab) + 5
-    text(px + 3, fy + 6.5, "= defined below", F(SANS_I, 8.5), fill=MUTED)
+    text(px + 3, fy + 6.5, "= the tag on every card", F(SANS_I, 8.5), fill=MUTED)
     para(22, fy + 19, DATE_CHECK, F(SANS, 8.5), 980, 10.5)
     return fy
 
