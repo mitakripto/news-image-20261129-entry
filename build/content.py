@@ -9,7 +9,7 @@
 HEROES = [
     {
         "place": "MADRID", "field": "ELECTION", "region": "EUROPE",
-        "tag": "OFFICIAL", "scene": "spain", "banner": "PP + VOX CLEAR 176 - RIGHT WINS",
+        "tag": "OFFICIAL", "scene": "spain", "banner": "PP LEADS THE COUNT, 97.6% IN",
         "headline": "Feijoo's PP takes most seats; Sanchez concedes",
         "body": ("Provisional count (97.6% in): PP 128-133, Socialists "
                  "110-116, Vox 63-64 - double its 2023 haul. Turnout 69.9%; "
@@ -108,7 +108,7 @@ MIDS = [
     },
     {
         "place": "BOLOGNA", "field": "TENNIS", "region": "EUROPE",
-        "tag": "REPORTED", "scene": "bologna", "banner": "ITALY LEAD THE FINAL 1-0",
+        "tag": "REPORTED", "scene": "bologna", "banner": "ITALY LEAD THE FINAL",
         "headline": "Musetti puts Italy one win from a fourth straight Davis Cup",
         "body": ("Musetti beat Jodar 6-7(4) 6-2 6-1 in the opener. Alcaraz "
                  "faced Cobolli in the second singles late Sunday; Spain "
@@ -209,8 +209,8 @@ DATE_CHECK = (
 
 # Map pins for pictured stories 1..14: (x, y) on a 300x150 equirect-ish map.
 PINS = {
-    1: (0.478, 0.300), 2: (0.678, 0.330), 3: (0.838, 0.361), 4: (0.885, 0.740),
-    5: (0.578, 0.305), 6: (0.771, 0.378), 7: (0.700, 0.285), 8: (0.578, 0.185),
-    9: (0.648, 0.408), 10: (0.508, 0.205), 11: (0.548, 0.245), 12: (0.270, 0.335),
-    13: (0.262, 0.545), 14: (0.618, 0.360),
+    1: (0.465, 0.29), 2: (0.575, 0.37), 3: (0.815, 0.43), 4: (0.885, 0.82),
+    5: (0.550, 0.34), 6: (0.725, 0.48), 7: (0.685, 0.40), 8: (0.525, 0.24),
+    9: (0.555, 0.42), 10: (0.475, 0.26), 11: (0.485, 0.275), 12: (0.235, 0.33),
+    13: (0.240, 0.62), 14: (0.530, 0.385),
 }
