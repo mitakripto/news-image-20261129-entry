@@ -16,7 +16,7 @@ card says what that development is.
 How it is made: `build/content.py` holds every story with its source and
 tag; `build/draw.py` draws the whole page in code (Pillow) — masthead,
 numbers strip, region chips, UTC timeline, three illustrated heroes,
-eleven mid cards, a pin map, 29 briefs and the date-check box — rendering
+eleven mid cards, a pin map, 33 briefs and the date-check box — rendering
 at 2× and downscaling, byte-identical across runs. `entry.png` is the
 committed render (243 KB); `main.py` is the grader entry point and simply
 copies it to the output directory, with no network and no dependencies

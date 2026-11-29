@@ -245,13 +245,11 @@ def sc_generic(kind, x, y, w, h):
         rect(x + 20, y + 15.5, 14, 5, fill=(255, 255, 255))
         for i in range(3):
             rect(x + 52 + i * 30, y + h - 18, 22, 12, fill=(255, 253, 246), outline=NAVY)
-    elif kind == "la":
-        pts = []
-        for i in range(28):
-            amp = 2 if i % 7 else 13
-            pts.append((x + 12 + i * (w - 24) / 27, cy + (amp if i % 2 else -amp) * 0.7))
-        for a, b in zip(pts, pts[1:]):
-            line(a[0], a[1], b[0], b[1], fill=RED, width=2)
+    elif kind == "bologna":
+        rect(x + 14, y + 5, w - 28, h - 10, fill=(178, 84, 52))
+        line(cx, y + 5, cx, y + h - 5, fill=(255, 255, 255), width=1.5)
+        line(x + 14, cy, x + w - 14, cy, fill=(255, 255, 255), width=1)
+        ellipse(x + w - 42, y + 9, 4.5, 4.5, fill=(214, 226, 90))
     elif kind == "kamchatka":
         poly([(x + 20, y + h - 6), (cx, y + 6), (x + w - 20, y + h - 6)], fill=(110, 100, 92))
         poly([(cx - 9, y + 15), (cx, y + 6), (cx + 9, y + 15), (cx + 3, y + 18),
@@ -376,8 +374,8 @@ def header(total, regions, fields):
                     (70, 90, 150), (100, 70, 40), (50, 130, 90)]
     for i, r in enumerate(regions):
         label = f"{r} {reg_counts.get(r, 0)}"
-        f = F(SANS_B, 8.5)
-        wch = tw(label, f) + 12
+        f = F(SANS_B, 8)
+        wch = tw(label, f) + 10
         if cx + wch > 1010:
             break
         rect(cx, y, wch, 15, fill=chip_colours[i % len(chip_colours)])
@@ -424,8 +422,8 @@ def mid_card(x, y, w, h, story, n):
     text(x + 8, ty, f"{story['place']} - {story['field']}", F(SANS_B, 8.5), fill=RED)
     tag_chip(x + w - 8 - (tw(story["tag"], F(SANS_B, 8.5)) + 10), ty - 2, story["tag"])
     ty += 12
-    ty = para(x + 8, ty, story["headline"], F(SERIF_B, 13.5), w - 16, 14.5, max_lines=2)
-    para(x + 8, ty + 1, story["body"], F(SANS, 9.3), w - 16, 11.2, max_lines=3)
+    ty = para(x + 8, ty, story["headline"], F(SERIF_B, 13.5), w - 16, 14, max_lines=2)
+    para(x + 8, ty + 1, story["body"], F(SANS, 9.3), w - 16, 10.9, max_lines=3)
 
 
 def briefs_and_footer(y):
@@ -457,7 +455,7 @@ def briefs_and_footer(y):
     rect(14, fy, 996, 1024 - fy - 10, fill=(255, 253, 246), outline=RED, width=1.2)
     text(22, fy + 5, "DATE CHECK - HOW WE KNOW, AND WHAT WE LEFT OUT",
          F(SANS_B, 9.5), fill=RED)
-    para(22, fy + 18, DATE_CHECK, F(SANS, 8.8), 980, 11.5)
+    para(22, fy + 18, DATE_CHECK, F(SANS, 8.5), 980, 11)
     return fy
 
 
@@ -469,12 +467,12 @@ def main():
         hero_card(14 + i * (hw + 8), y, hw, 246, story, i + 1)
     y += 254
     mw = (996 - 24) / 4
-    mh = 112
+    mh = 110
     for r in range(2):
         for c in range(4):
             idx = r * 4 + c
-            mid_card(14 + c * (mw + 8), y + r * (mh + 7), mw, mh, MIDS[idx], 4 + idx)
-    y += 2 * (mh + 7) + 1
+            mid_card(14 + c * (mw + 8), y + r * (mh + 5), mw, mh, MIDS[idx], 4 + idx)
+    y += 2 * (mh + 5) + 1
     # third mid row: 3 cards + map
     for c in range(3):
         idx = 8 + c

@@ -22,8 +22,8 @@ HEROES = [
     },
     {
         "place": "STRAIT OF HORMUZ", "field": "WAR", "region": "MIDDLE EAST",
-        "tag": "CLAIM", "scene": "hormuz", "banner": "TWO TANKERS - CLAIM",
-        "headline": "Iran says two more tankers struck mines off Hormuz",
+        "tag": "CLAIM", "scene": "hormuz", "banner": "IRAN SAYS: 2 TANKERS MINED",
+        "headline": "Iran says mines hit two more tankers off Hormuz",
         "body": ("The Revolutionary Guard says two tankers exploded on mines "
                  "near Khasab on Sunday morning; one is a supertanker with "
                  "over 2 million barrels of crude. The ships are unnamed, the "
@@ -84,7 +84,7 @@ MIDS = [
         "source": "AP",
     },
     {
-        "place": "KYIV", "field": "WAR", "region": "EUROPE",
+        "place": "KYIV", "field": "WAR", "region": "E. EUROPE",
         "tag": "OFFICIAL", "scene": "kyiv", "banner": "162 LAUNCHED",
         "headline": "Ukraine counts 162 drones in the night barrage",
         "body": ("Kyiv says 141 of 162 Russian drones were downed; strikes "
@@ -110,13 +110,13 @@ MIDS = [
         "source": "SWI - ADMIN.CH",
     },
     {
-        "place": "LOS ANGELES", "field": "EARTHQUAKE", "region": "N. AMERICA",
-        "tag": "CONFIRMED", "scene": "la", "banner": "M5.0",
-        "headline": "M5.0 quake rattles Los Angeles, 40 aftershocks follow",
-        "body": ("Off Manhattan Beach in the morning; more than 40 "
-                 "aftershocks into Sunday, the largest M4.5. No major "
-                 "damage reported."),
-        "source": "USGS - CNN",
+        "place": "BOLOGNA", "field": "TENNIS", "region": "EUROPE",
+        "tag": "TODAY", "scene": "bologna", "banner": "FINAL TODAY",
+        "headline": "Spain face Italy in today's Davis Cup final",
+        "body": ("Alcaraz led Spain past Britain 2-0 in the semi-final; "
+                 "hosts Italy chase a fourth straight title in Bologna, "
+                 "unbeaten in the cup for 1,172 days."),
+        "source": "ATP - DAVIS CUP",
     },
     {
         "place": "KAMCHATKA", "field": "EARTHQUAKE", "region": "EAST ASIA",
@@ -129,7 +129,7 @@ MIDS = [
     {
         "place": "PIURA", "field": "CLIMATE", "region": "LATIN AM.",
         "tag": "REPORTED", "scene": "piura", "banner": "143 MM OF RAIN",
-        "headline": "Record rain floods Piura; El Nino toll hits 34",
+        "headline": "Record rain floods Piura; Ecuador flood toll hits 34",
         "body": ("143 mm fell in 24 hours; 400 people were rescued. "
                  "Ecuador counts 34 dead from the floods since August."),
         "source": "AL JAZEERA - SNGR",
@@ -145,11 +145,11 @@ MIDS = [
 ]
 
 BRIEFS = [
-    ("Moscow", "1,246 Ukrainian drones downed, Russia claims (Reuters)", "EUROPE", "WAR"),
-    ("Krasnodar", "Kyiv's drones hit a Russian refinery overnight (Reuters)", "EUROPE", "WAR"),
+    ("Moscow", "1,246 Ukrainian drones downed, Russia claims (Reuters)", "E. EUROPE", "WAR"),
+    ("Krasnodar", "Kyiv's drones hit a Russian refinery overnight (Reuters)", "E. EUROPE", "WAR"),
     ("Lusail", "Russell on Qatar GP pole, race tonight (FIA)", "MIDDLE EAST", "MOTOR RACING"),
-    ("Cape Canaveral", "Cygnus cargo ship lifts off for the space station (NASA)", "N. AMERICA", "SPACE"),
-    ("Tirana", "protest toll rises to 47 injured (AP)", "EUROPE", "UNREST"),
+    ("Cape Canaveral", "Cygnus cargo ship lifts off for the space station (NASA)", "WORLD", "SPACE"),
+    ("Tirana", "protest toll rises to 47 injured (AP)", "E. EUROPE", "UNREST"),
     ("Tbilisi", "two years of pro-EU protests marked (AFP)", "CAUCASUS", "PROTEST"),
     ("Naha", "M5.0 quake off Okinawa at 04:17 UTC (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("New Delhi", "delimitation: 307 new Lok Sabha seats, freeze to 2051 (NDTV)", "S. ASIA", "POLITICS"),
@@ -173,7 +173,11 @@ BRIEFS = [
     ("Kuwait", "drone debris kills two Italians; Italy denies (Al Jazeera)", "MIDDLE EAST", "WAR"),
     ("New York", "Macy's 100th parade steps off after its first postponement (AP)", "N. AMERICA", "CULTURE"),
     ("Gyeongju", "Korea wildfire contained in seven hours (Yonhap)", "EAST ASIA", "FIRE"),
-    ("Bologna", "Spain face Italy in today's Davis Cup final (ATP)", "EUROPE", "TENNIS"),
+    ("Los Angeles", "M5.0 quake off Manhattan Beach, 40 aftershocks (USGS)", "N. AMERICA", "EARTHQUAKE"),
+    ("Khartoum", "Sudan drones kill five children (Reuters)", "AFRICA", "WAR"),
+    ("Accra", "Ghana women beat Ecuador 2-1 in World Cup play-off (FIFA)", "AFRICA", "FOOTBALL"),
+    ("Comrat", "Gagauzia votes in a governor runoff (Wire reports)", "E. EUROPE", "ELECTION"),
+    ("Cupertino", "OpenAI countersues Apple over trade secrets (Reuters)", "N. AMERICA", "TECH"),
 ]
 
 NUMBERS = [
@@ -198,16 +202,15 @@ TIMELINE = [
 DATE_CHECK = (
     "CONFIRMED: official count or several outlets. OFFICIAL: an authority's own word. "
     "REPORTED: one outlet or witnesses. CLAIM: one side's word, unverified. Left out as "
-    "other days' news: Thursday's Hormuz drone strike, Friday's Benghazi boat and Kenya "
+    "other days' news: Thursday's Hormuz drone strike, Friday's Benghazi boat, Kenya's "
     "verdict. Still to come, never guessed: Spain's result, the Davis Cup, the Qatar GP. "
-    "The Hormuz tankers are unnamed - the mine story is the IRGC's word alone. Scenes are "
-    "drawings, not photographs."
+    "Scenes are drawings, not photographs."
 )
 
 # Map pins for pictured stories 1..14: (x, y) on a 300x150 equirect-ish map.
 PINS = {
     1: (0.465, 0.29), 2: (0.575, 0.37), 3: (0.815, 0.43), 4: (0.885, 0.82),
     5: (0.550, 0.34), 6: (0.725, 0.48), 7: (0.685, 0.40), 8: (0.525, 0.24),
-    9: (0.555, 0.42), 10: (0.475, 0.26), 11: (0.125, 0.36), 12: (0.865, 0.17),
+    9: (0.555, 0.42), 10: (0.475, 0.26), 11: (0.485, 0.275), 12: (0.865, 0.17),
     13: (0.235, 0.67), 14: (0.530, 0.385),
 }
