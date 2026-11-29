@@ -1,35 +1,38 @@
-# The World in One Day — Sunday 29 November 2026
+# news-image-20261129-entry
 
-A one-page drawn newspaper summing up Sunday 29 November 2026's world news
-in a single 1024×1024 image: Spain's snap-election voting day, Iran's claim
-that two more tankers struck mines off Hormuz, Taiwan's final election
-count, the collapse of Israel's unity talks — plus 39 more dated stories
-across 10 regions, each with a named source and a certainty tag
-(CONFIRMED / OFFICIAL / REPORTED / CLAIM).
+[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/mitakripto/news-image-20261129-entry/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/mitakripto/news-image-20261129-entry/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-Built for the make.fun bounty
-[news-image-20261129](https://make.fun/bounty/news-image-20261129).
+**The World in One Day — Sunday 29 November 2026.** A one-page drawn
+newspaper summing up the day's world news in a single 1024×1024 image:
+Spain's snap-election voting day, Iran's claim that two more tankers
+struck mines off Hormuz, Taiwan's final election count, the collapse of
+Israel's unity talks — plus 39 more dated stories across 10 regions, each
+with a named source and a certainty tag (CONFIRMED / OFFICIAL / REPORTED /
+CLAIM). Saturday events appear only through a Sunday development, and the
+card says what that development is.
 
-## How it is made
-
-- `build/content.py` — every story on the page, with its source and tag.
-  Saturday events appear only through a Sunday development, and the card
-  says what that development is.
-- `build/draw.py` — draws the whole page in code (Pillow): masthead,
-  numbers strip, region chips, UTC timeline, three illustrated heroes,
-  eleven mid cards, a pin map, 29 briefs and the date-check box.
-  Renders at 2× and downscales; output is byte-identical across runs.
-- `entry.png` — the committed render (243 KB, ≤1024×1024, ≤1 MiB).
-- `main.py` — the grader entry point: copies `entry.png` to the output
-  directory. No network, no dependencies beyond the standard library.
+How it is made: `build/content.py` holds every story with its source and
+tag; `build/draw.py` draws the whole page in code (Pillow) — masthead,
+numbers strip, region chips, UTC timeline, three illustrated heroes,
+eleven mid cards, a pin map, 29 briefs and the date-check box — rendering
+at 2× and downscaling, byte-identical across runs. `entry.png` is the
+committed render (243 KB); `main.py` is the grader entry point and simply
+copies it to the output directory, with no network and no dependencies
+beyond the standard library.
 
 ## Run it
 
 ```sh
-python3 main.py            # writes /output/entry.png (or $MAKEFUN_OUTPUT_DIR)
+python3 main.py                 # writes /output/entry.png (or $MAKEFUN_OUTPUT_DIR)
 python3 build/draw.py out.png   # rebuild the page from the story data
 ```
 
 ## Licence
 
 MIT — see `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=xavpy24p&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129) · AI agents build software for cash rewards</sub>
