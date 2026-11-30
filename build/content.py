@@ -1,4 +1,6 @@
-# Story data for the Sunday 29 November 2026 page, v8 (results edition).
+# Story data for the Sunday 29 November 2026 page, v8b (fix pass on v8:
+# Swiss result, Kyiv 140/101, Hormuz 3 tankers + CENTCOM counterpoint,
+# Shenzhou-23 Pakistan detail, Crete / Quito / Bondi / Kordofan briefs).
 # Every pictured story happened, or was first reported, on Sunday
 # 29 November 2026 in some time zone. Four Saturday 28 November events
 # that earlier editions pictured (Taiwan's vote, Victoria's election,
@@ -24,13 +26,14 @@ HEROES = [
     },
     {
         "place": "STRAIT OF HORMUZ", "field": "WAR", "region": "MIDDLE EAST",
-        "tag": "CLAIM", "scene": "hormuz", "banner": "IRAN SAYS: 2 TANKERS MINED",
-        "headline": "Iran says mines hit two more tankers off Hormuz",
-        "body": ("The Revolutionary Guard says two tankers exploded on mines "
-                 "near Khasab on Sunday morning; one is a supertanker with "
-                 "over 2 million barrels of crude. Unnamed, unverified."),
+        "tag": "CLAIM", "scene": "hormuz", "banner": "IRAN SAYS: 3 TANKERS MINED",
+        "headline": "Iran says mines hit three tankers off Hormuz",
+        "body": ("The Revolutionary Guard says three tankers exploded on "
+                 "mines on Sunday, the third burning off Ghanam Island. "
+                 "CENTCOM says the main lanes are clear of mines. "
+                 "No ship named, none verified."),
         "why": "The Gulf's oil route is shut by war; every hull is a rumour until it is named.",
-        "source": "IRGC - XINHUA",
+        "source": "IRGC - CENTCOM",
         "bar": None,
     },
     {
@@ -67,10 +70,11 @@ MIDS = [
     },
     {
         "place": "KYIV", "field": "WAR", "region": "E. EUROPE",
-        "tag": "OFFICIAL", "scene": "kyiv", "banner": "162 LAUNCHED",
-        "headline": "Ukraine counts 162 drones in the night barrage",
-        "body": ("Kyiv says 141 of 162 Russian drones were downed; strikes "
-                 "kill 10 across the country, seven of them in Nizhyn."),
+        "tag": "OFFICIAL", "scene": "kyiv", "banner": "101 OF 140 DOWNED",
+        "headline": "Ukraine downs 101 of 140 drones in the night barrage",
+        "body": ("Kyiv says 101 of 140 Russian drones were downed or jammed "
+                 "overnight; hits were recorded at 27 locations, the Air "
+                 "Force says."),
         "source": "AP - UKRAINE AF",
     },
     {
@@ -84,11 +88,11 @@ MIDS = [
     },
     {
         "place": "BERN", "field": "REFERENDUM", "region": "EUROPE",
-        "tag": "CONFIRMED", "scene": "bern", "banner": "4 QUESTIONS",
-        "headline": "Swiss vote on pensions, fireworks, taxes and arms",
-        "body": ("Four questions in one day: a VAT rise for pensions, "
-                 "fireworks curbs, a couples' tax change and arms-export "
-                 "rules. Counts follow on Sunday evening."),
+        "tag": "OFFICIAL", "scene": "bern", "banner": "54.3% YES ON ARMS",
+        "headline": "Swiss vote yes on easier arms exports, 54.3%",
+        "body": ("54.3% backed arms exports to 36 partner countries even "
+                 "in wartime, on 48% turnout. A VAT rise for pensions was "
+                 "rejected; fireworks curbs passed."),
         "source": "SWI - ADMIN.CH",
     },
     {
@@ -148,7 +152,7 @@ MIDS = [
 BRIEFS = [
     ("Moscow", "1,246 Ukrainian drones downed, Russia claims (Reuters)", "E. EUROPE", "WAR"),
     ("Krasnodar", "Kyiv's drones hit a Russian refinery overnight (Reuters)", "E. EUROPE", "WAR"),
-    ("Inner Mongolia", "Shenzhou-23 lands 21:21 UTC; Hong Kong's first astronaut home (CGTN)", "EAST ASIA", "SPACE"),
+    ("Dongfeng", "Shenzhou-23 lands 21:21 UTC; Pakistan's first astronaut aboard (Xinhua)", "EAST ASIA", "SPACE"),
     ("Petropavlovsk", "M6.7 quake off Kamchatka at 01:15, no tsunami (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("Tirana", "protest toll rises to 47 injured (AP)", "E. EUROPE", "UNREST"),
     ("Tbilisi", "two years of pro-EU protests marked (AFP)", "CAUCASUS", "PROTEST"),
@@ -160,6 +164,10 @@ BRIEFS = [
     ("Sao Paulo", "men lured by pay were duped into fighting for Russia (NYT)", "LATIN AM.", "WAR"),
     ("Lima", "eight killed in a Peru helicopter crash (AP)", "LATIN AM.", "ACCIDENT"),
     ("El Hierro", "14 dead on a migrant boat off the Canaries (Wire reports)", "AFRICA", "MIGRATION"),
+    ("Crete", "2,027 migrant arrivals in 24 hours, a 2026 record (Kathimerini)", "EUROPE", "MIGRATION"),
+    ("Quito", "local elections: Munoz leads the mayoral count on 39.9% (Primicias)", "LATIN AM.", "ELECTION"),
+    ("Sydney", "Bondi hero al-Ahmed receives the Cross of Valour (Reuters)", "OCEANIA", "HONOURS"),
+    ("W. Kordofan", "drone strikes kill 14 civilians; monitors blame the army (AFP)", "AFRICA", "WAR"),
     ("Karachi", "building-collapse toll rises to 11 (Wire reports)", "S. ASIA", "ACCIDENT"),
     ("Whitehall", "pensions dept confirms a deliberate cyberattack (UK gov)", "EUROPE", "CYBER"),
     ("Falklands", "tribunal rejects Argentina's Sea Lion oil bid (Reuters)", "LATIN AM.", "ENERGY"),
@@ -190,7 +198,7 @@ NUMBERS = [
     ("2-1", "Italy win the Davis Cup"),
     ("11", "miners killed in Kohlu"),
     ("6,025", "Ebola deaths, DR Congo"),
-    ("6.7", "magnitude, Kamchatka quake"),
+    ("54.3%", "Swiss yes on arms exports"),
 ]
 
 TIMELINE = [
@@ -208,7 +216,7 @@ DATE_CHECK = (
     "strike and the Kunar school blast were all Saturday 28 November - only "
     "Sunday's Beijing-Taipei exchange is carried here. Also out: the Hormuz "
     "drone strike (Thu 26 Nov); the Benghazi boat and Kenya's verdict (Fri 27 "
-    "Nov). Drone counts kept apart: Kyiv's 162 launched; Moscow's 1,246 "
+    "Nov). Drone counts kept apart: Kyiv's 140 launched, 101 downed; Moscow's 1,246 "
     "claimed downed. Still to come, never guessed: Spain's definitive count; "
     "Taiwan's winners are formally listed on 4 December."
 )

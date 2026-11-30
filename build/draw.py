@@ -496,7 +496,7 @@ def hero_card(x, y, w, h, story, n):
     text(x + 10, ty, f"{story['place']} - {story['field']}", F(SANS_B, 10), fill=RED)
     tag_chip(x + w - 10 - (tw(story["tag"], F(SANS_B, 8.5)) + 10), ty - 2, story["tag"])
     ty += 14
-    ty = para(x + 10, ty, story["headline"], F(SERIF_B, 18), w - 20, 18.5, max_lines=2)
+    ty = para(x + 10, ty, story["headline"], F(SERIF_B, 19), w - 20, 19, max_lines=2)
     ty += 2
     text(x + 10, ty, "WHY IT MATTERS", F(SANS_B, 7.5), fill=RED)
     ty = para(x + 10, ty + 9, story["why"], F(SERIF_I, 11), w - 20, 12,
@@ -531,7 +531,7 @@ def briefs_and_footer(y):
     per = (len(BRIEFS) + cols - 1) // cols
     colw = 996 / cols
     f_num = F(SANS_B, 9.5)
-    top = y + 22
+    top = y + 20
     for c in range(cols):
         cx = 14 + c * colw
         for r in range(per):
@@ -540,7 +540,7 @@ def briefs_and_footer(y):
                 break
             place, txt, region, field = BRIEFS[idx]
             n = len(HEROES) + len(MIDS) + idx + 1
-            yy = top + r * 9.6
+            yy = top + r * 9.3
             text(cx, yy, f"{n}", f_num, fill=RED)
             lead = f"{field} - {place}: "
             size = 8.8
@@ -549,7 +549,7 @@ def briefs_and_footer(y):
                 size -= 0.4
             text(cx + 20, yy, lead, F(SANS_B, size))
             text(cx + 20 + tw(lead, F(SANS_B, size)), yy, txt, F(SANS, size))
-    fy = top + per * 9.6 + 5
+    fy = top + per * 9.3 + 5
     rect(14, fy, 996, 1024 - fy - 10, fill=(255, 253, 246), outline=RED, width=1.5)
     rect(22, fy + 5, 92, 14, fill=RED)
     text(29, fy + 7.5, "DATE CHECK", F(SANS_B, 9.5), fill=(255, 255, 255))
@@ -558,7 +558,7 @@ def briefs_and_footer(y):
     for lab in ["CONFIRMED", "OFFICIAL", "REPORTED", "CLAIM", "TODAY"]:
         px += tag_chip(px, fy + 5, lab) + 5
     text(px + 3, fy + 7.5, "= the tag on every card", F(SANS_I, 8.5), fill=MUTED)
-    para(22, fy + 24, DATE_CHECK, F(SANS, 9), 980, 10.5)
+    para(22, fy + 23, DATE_CHECK, F(SANS, 9), 980, 10)
     return fy
 
 
@@ -568,14 +568,14 @@ def main():
     hw = (996 - 16) / 3
     for i, story in enumerate(HEROES):
         hero_card(14 + i * (hw + 8), y, hw, 234, story, i + 1)
-    y += 240
+    y += 238
     mw = (996 - 24) / 4
     mh = 106
     for r in range(2):
         for c in range(4):
             idx = r * 4 + c
-            mid_card(14 + c * (mw + 8), y + r * (mh + 4), mw, mh, MIDS[idx], 4 + idx)
-    y += 2 * (mh + 4) + 1
+            mid_card(14 + c * (mw + 8), y + r * (mh + 3), mw, mh, MIDS[idx], 4 + idx)
+    y += 2 * (mh + 3)
     # third mid row: 3 cards + a full-height map panel
     mh3 = 128
     for c in range(3):
@@ -585,7 +585,7 @@ def main():
     rect(mx, y, mw, mh3, fill=CARD, outline=LINE)
     text(mx + 8, y + 5, "WHERE IT HAPPENED", F(SANS_B, 9.5), fill=NAVY)
     text(mx + 8, y + 17, "pins = pictured stories 1-14", F(SANS_I, 8.5), fill=MUTED)
-    draw_map(mx + 6, y + 29, mw - 12, mh3 - 35)
+    draw_map(mx + 4, y + 28, mw - 8, mh3 - 33)
     y += mh3 + 6
     briefs_and_footer(y)
     out = img.resize((1024, 1024), Image.LANCZOS)
