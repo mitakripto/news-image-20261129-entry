@@ -154,23 +154,34 @@ def scene_base(x, y, w, h, sky=SKY):
 
 
 def sc_spain(x, y, w, h):
+    """Hemicycle seat chart: 350 seats by party, big bloc number inside."""
+    import math
     scene_base(x, y, w, h)
-    rect(x, y + h - 16, w, 16, fill=SAND)
-    bx = x + w * 0.30
-    rect(bx, y + 26, w * 0.4, h - 42, fill=(238, 232, 214), outline=NAVY)
-    for i in range(5):
-        rect(bx + 10 + i * (w * 0.4 - 16) / 5, y + 34, 5, h - 58, fill=NAVY2)
-    poly([(bx, y + 26), (bx + w * 0.2, y + 12), (bx + w * 0.4, y + 26)], fill=NAVY)
-    rect(x + w * 0.47, y + 4, 16, 11, fill=(198, 40, 45))
-    rect(x + w * 0.47, y + 8, 16, 3.5, fill=(240, 190, 60))
-    rect(x + w * 0.08, y + h - 40, 52, 26, fill=(255, 253, 246), outline=NAVY, width=1.5)
-    line(x + w * 0.08 + 8, y + h - 33, x + w * 0.08 + 44, y + h - 33, fill=NAVY, width=2)
-    line(x + w * 0.08 + 20, y + h - 40, x + w * 0.08 + 27, y + h - 30, fill=RED, width=2.5)
-    line(x + w * 0.08 + 27, y + h - 30, x + w * 0.08 + 40, y + h - 44, fill=RED, width=2.5)
-    for i, vx in enumerate([0.76, 0.83, 0.90]):
-        hx = x + w * vx
-        ellipse(hx + 5, y + h - 34, 5, 5, fill=NAVY)
-        rect(hx, y + h - 29, 10, 13, fill=[NAVY2, RED, GREEN][i])
+    rect(x, y + h - 10, w, 10, fill=SAND)
+    cx, cy = x + w / 2, y + h - 12
+    # angular fractions along the arc, left to right: PSOE, others, Vox, PP
+    bands = [(0.331, (192, 39, 45)), (0.474, (150, 140, 118)),
+             (0.623, (63, 122, 58)), (1.001, (29, 78, 137))]
+    for row in range(5):
+        r = 34 + row * 10.5
+        n = int(r * 1.9)
+        for i in range(n + 1):
+            f = i / n
+            ang = math.pi * (1 - f)
+            px, py = cx + r * math.cos(ang), cy - r * math.sin(ang)
+            if py < y + 3:
+                continue
+            col = bands[-1][1]
+            for lim, c in bands:
+                if f < lim:
+                    col = c
+                    break
+            ellipse(px, py, 3.1, 3.1, fill=col)
+    ellipse(cx, cy - 19, 32, 24, fill=SKY)
+    text(cx, cy - 34, "184", F(SERIF_B, 31), fill=NAVY, anchor="ma")
+    text(cx, cy - 12, "PP + VOX SEATS", F(SANS_B, 7.5), fill=RED, anchor="ma")
+    rect(x + w * 0.47, y + 3, 15, 10, fill=(198, 40, 45))
+    rect(x + w * 0.47, y + 6.5, 15, 3, fill=(240, 190, 60))
 
 
 
@@ -195,6 +206,28 @@ def sc_hormuz(x, y, w, h):
     ellipse(mx, my, 9, 9, fill=(30, 30, 34))
     for dx, dy in [(-13, 0), (13, 0), (0, -13), (0, 13), (-9, -9), (9, -9), (-9, 9), (9, 9)]:
         line(mx, my, mx + dx, my + dy, fill=(30, 30, 34), width=2)
+
+
+def sc_zelensky(x, y, w, h):
+    """Two fields split by a dashed contact line, a dove on the line."""
+    rect(x, y, w * 0.55, h, fill=(86, 148, 208))
+    rect(x, y + h * 0.5, w * 0.55, h * 0.5, fill=(240, 200, 70))
+    rect(x + w * 0.55, y, w * 0.45, h, fill=(148, 132, 128))
+    rect(x + w * 0.55, y + h * 0.5, w * 0.45, h * 0.5, fill=(168, 92, 84))
+    rect(x, y + h - 12, w, 12, fill=(104, 122, 84))
+    lx = x + w * 0.55
+    seg = 7
+    yy = y + 4
+    while yy < y + h - 14:
+        line(lx, yy, lx, min(yy + seg, y + h - 12), fill=(255, 255, 255), width=2.5)
+        yy += seg + 5
+    cx, cy = lx, y + h * 0.44
+    ellipse(cx, cy, 11, 6.5, fill=(255, 255, 255))
+    ellipse(cx + 12, cy - 4, 4.5, 4, fill=(255, 255, 255))
+    poly([(cx - 11, cy), (cx - 19, cy - 3), (cx - 12, cy + 3)], fill=(255, 255, 255))
+    poly([(cx - 2, cy - 5), (cx + 5, cy - 13), (cx + 7, cy - 4)], fill=(238, 232, 214))
+    line(cx + 16, cy - 5, cx + 23, cy - 8, fill=GREEN, width=2)
+    ellipse(cx + 24, cy - 8, 2.2, 2.2, fill=GREEN)
 
 
 def sc_taiwan(x, y, w, h):
@@ -265,6 +298,47 @@ def sc_generic(kind, x, y, w, h):
         line(cx, y + 5, cx, y + h - 5, fill=(255, 255, 255), width=1.5)
         line(x + 14, cy, x + w - 14, cy, fill=(255, 255, 255), width=1)
         ellipse(x + w - 42, y + 9, 4.5, 4.5, fill=(214, 226, 90))
+        gx, gy = x + 22, y + 7
+        poly([(gx, gy), (gx + 12, gy), (gx + 10, gy + 8), (gx + 2, gy + 8)], fill=(232, 184, 60))
+        line(gx + 6, gy + 8, gx + 6, gy + 12, fill=(232, 184, 60), width=2)
+        line(gx + 2, gy + 13, gx + 10, gy + 13, fill=(232, 184, 60), width=2)
+    elif kind == "kohlu":
+        poly([(x + 6, y + h - 6), (x + 44, y + 6), (x + 82, y + h - 6)], fill=(110, 100, 92))
+        poly([(x + 62, y + h - 6), (x + 104, y + 10), (x + 146, y + h - 6)], fill=(128, 116, 104))
+        rect(x + w - 66, y + h - 20, 30, 13, fill=(38, 44, 54))
+        poly([(x + w - 66, y + h - 20), (x + w - 51, y + h - 27), (x + w - 36, y + h - 20)],
+             fill=(20, 24, 30))
+        rect(x + w - 108, y + h - 15, 22, 9, fill=NAVY2)
+        rect(x + w - 104, y + h - 19, 14, 5, fill=(238, 232, 214))
+        ellipse(x + w - 100, y + h - 6, 3, 3, fill=(30, 30, 34))
+        ellipse(x + w - 92, y + h - 6, 3, 3, fill=(30, 30, 34))
+    elif kind == "lusail":
+        rect(x, y, w, h, fill=(24, 34, 58))
+        for fx in [0.16, 0.84]:
+            px = x + w * fx
+            line(px, y + h - 12, px, y + 6, fill=(200, 205, 215), width=2)
+            for s in range(3):
+                ellipse(px - 5 + s * 5, y + 6, 2.2, 2.2, fill=(255, 244, 190))
+            poly([(px - 8, y + 9), (px + 8, y + 9), (px + 20, y + h - 12),
+                  (px - 20, y + h - 12)], fill=(70, 76, 92))
+        rect(x, y + h - 12, w, 12, fill=(52, 96, 60))
+        poly([(x + 10, y + h - 4), (x + w * 0.5, y + h - 10), (x + w - 10, y + h - 4),
+              (x + w - 10, y + h - 1), (x + 10, y + h - 1)], fill=(40, 44, 54))
+        for i in range(4):
+            for j in range(2):
+                rect(x + w - 34 + i * 5, y + 6 + j * 5, 5, 5,
+                     fill=(255, 255, 255) if (i + j) % 2 == 0 else (26, 26, 26))
+        line(x + w - 34, y + 5, x + w - 34, y + 18, fill=(200, 205, 215), width=1.5)
+    elif kind == "taipei":
+        poly([(cx - 7, y + 5), (cx + 3, y + 3), (cx + 8, y + 12), (cx + 4, y + 24),
+              (cx - 3, y + h - 6), (cx - 8, y + 18)], fill=(120, 158, 120))
+        for i, (dx, dy) in enumerate([(-4, 10), (2, 8), (-3, 17), (3, 16), (-1, 24)]):
+            ellipse(cx + dx, y + dy, 2.4, 2.4,
+                    fill=(29, 78, 137) if i % 2 == 0 else (63, 122, 58))
+        rect(x + 18, y + 8, 26, 12, fill=(255, 253, 246), outline=NAVY)
+        line(x + 22, y + 14, x + 40, y + 14, fill=RED, width=2)
+        rect(x + w - 44, y + h - 20, 26, 12, fill=(255, 253, 246), outline=NAVY)
+        line(x + w - 40, y + h - 14, x + w - 22, y + h - 14, fill=NAVY, width=2)
     elif kind == "kamchatka":
         poly([(x + 20, y + h - 6), (cx, y + 6), (x + w - 20, y + h - 6)], fill=(110, 100, 92))
         poly([(cx - 9, y + 15), (cx, y + 6), (cx + 9, y + 15), (cx + 3, y + 18),
@@ -295,7 +369,7 @@ def sc_generic(kind, x, y, w, h):
         rect(x + 14, y + h - 10, w - 28, 4, fill=NAVY2)
 
 
-HERO_SCENES = {"spain": sc_spain, "hormuz": sc_hormuz, "taiwan": sc_taiwan}
+HERO_SCENES = {"spain": sc_spain, "hormuz": sc_hormuz, "zelensky": sc_zelensky}
 
 
 # ---------------------------------------------------------------- map
@@ -366,23 +440,23 @@ def header(total, regions, fields):
              f"{len(fields)} FIELDS - EVERY ONE FROM TODAY")
     text(1010, 7.5, right, F(SANS_B, 10), fill=(255, 255, 255), anchor="ra")
     text(512, 33, "Sunday 29 November 2026", F(SERIF_B, 52), anchor="ma")
-    text(512, 92, "Spain votes - Iran says tankers hit mines off Hormuz - "
-                  "Taiwan's final count - and Israel's unity talks collapse",
+    text(512, 92, "Spain's right wins a majority - Zelensky offers a front-line "
+                  "ceasefire - Iran says tankers hit mines off Hormuz",
          F(SERIF_I, 15), fill=RED, anchor="ma")
-    # numbers strip
-    y = 112
-    rect(14, y, 996, 40, fill=NAVY)
+    # numbers strip: big numerals, short labels
+    y = 108
+    rect(14, y, 996, 60, fill=NAVY)
     cw = 996 / 6
     for i, (num, label) in enumerate(NUMBERS):
         cx = 14 + cw * i + cw / 2
-        text(cx, y + 2, num, F(SERIF_B, 20), fill=(255, 255, 255), anchor="ma")
-        text(cx, y + 27, label.upper(), F(SANS_B, 7.5), fill=(196, 208, 224), anchor="ma")
+        text(cx, y + 3, num, F(SERIF_B, 33), fill=(255, 255, 255), anchor="ma")
+        text(cx, y + 43, label.upper(), F(SANS_B, 8), fill=(196, 208, 224), anchor="ma")
         if i:
-            line(14 + cw * i, y + 5, 14 + cw * i, y + 35, fill=NAVY2, width=1)
+            line(14 + cw * i, y + 6, 14 + cw * i, y + 54, fill=NAVY2, width=1)
     # region chips
-    y = 158
+    y = 174
     text(14, y + 2, "STORIES BY REGION", F(SANS_B, 8.5), fill=MUTED)
-    cx = 118
+    cx = 112
     reg_counts = {}
     for s in HEROES + MIDS:
         reg_counts[s["region"]] = reg_counts.get(s["region"], 0) + 1
@@ -393,15 +467,15 @@ def header(total, regions, fields):
                     (70, 90, 150), (100, 70, 40), (50, 130, 90)]
     for i, r in enumerate(regions):
         label = f"{r} {reg_counts.get(r, 0)}"
-        f = F(SANS_B, 8)
-        wch = tw(label, f) + 10
+        f = F(SANS_B, 7.5)
+        wch = tw(label, f) + 9
         if cx + wch > 1010:
             break
         rect(cx, y, wch, 15, fill=chip_colours[i % len(chip_colours)])
-        text(cx + 6, y + 3, label, f, fill=(255, 255, 255))
-        cx += wch + 5
+        text(cx + 5, y + 3.5, label, f, fill=(255, 255, 255))
+        cx += wch + 4
     # timeline
-    y = 178
+    y = 194
     rect(14, y, 996, 16, fill=(238, 232, 214))
     text(20, y + 3, "SUNDAY IN UTC", F(SANS_B, 9), fill=NAVY)
     cx = 108
@@ -410,25 +484,25 @@ def header(total, regions, fields):
         s = f"{t} {label}"
         text(cx, y + 3, s, f)
         cx += tw(s, f) + 16
-    return 200
+    return 216
 
 
 def hero_card(x, y, w, h, story, n):
     rect(x, y, w, h, fill=CARD, outline=LINE)
-    HERO_SCENES[story["scene"]](x + 1, y + 1, w - 2, 110)
-    banner(x + 1, y + 111, w - 2, story["banner"], right=story["source"], size=10)
+    HERO_SCENES[story["scene"]](x + 1, y + 1, w - 2, 92)
+    banner(x + 1, y + 93, w - 2, story["banner"], right=story["source"], size=10)
     num_circle(x + 15, y + 14, n, r=11)
-    ty = y + 116
+    ty = y + 98
     text(x + 10, ty, f"{story['place']} - {story['field']}", F(SANS_B, 10), fill=RED)
     tag_chip(x + w - 10 - (tw(story["tag"], F(SANS_B, 8.5)) + 10), ty - 2, story["tag"])
-    ty += 15
-    ty = para(x + 10, ty, story["headline"], F(SERIF_B, 19), w - 20, 20, max_lines=2)
+    ty += 14
+    ty = para(x + 10, ty, story["headline"], F(SERIF_B, 18), w - 20, 18.5, max_lines=2)
     ty += 2
     text(x + 10, ty, "WHY IT MATTERS", F(SANS_B, 7.5), fill=RED)
-    ty = para(x + 10, ty + 9, story["why"], F(SERIF_I, 11), w - 20, 12.5,
+    ty = para(x + 10, ty + 9, story["why"], F(SERIF_I, 11), w - 20, 12,
               fill=RED, max_lines=2)
     ty += 3
-    para(x + 10, ty, story["body"], F(SANS, 9.5), w - 20, 12, max_lines=3)
+    para(x + 10, ty, story["body"], F(SANS, 9.3), w - 20, 10.5, max_lines=3)
     if story.get("bar"):
         bar_graphic(x + 10, y + h - 26, w - 20, story["bar"])
     else:
@@ -437,16 +511,16 @@ def hero_card(x, y, w, h, story, n):
 
 def mid_card(x, y, w, h, story, n):
     rect(x, y, w, h, fill=CARD, outline=LINE)
-    sc_generic(story["scene"], x + 1, y + 1, w - 2, 42)
-    banner(x + 1, y + 43, w - 2, story["banner"], right=story["source"], size=9.5,
+    sc_generic(story["scene"], x + 1, y + 1, w - 2, 36)
+    banner(x + 1, y + 37, w - 2, story["banner"], right=story["source"], size=9.5,
            left_pad=27)
     num_circle(x + 13, y + 11, n, r=9)
-    ty = y + 48
+    ty = y + 42
     text(x + 8, ty, f"{story['place']} - {story['field']}", F(SANS_B, 8.5), fill=RED)
     tag_chip(x + w - 8 - (tw(story["tag"], F(SANS_B, 8.5)) + 10), ty - 2, story["tag"])
-    ty += 12
-    ty = para(x + 8, ty, story["headline"], F(SERIF_B, 13.5), w - 16, 14, max_lines=2)
-    para(x + 8, ty + 1, story["body"], F(SANS, 9.3), w - 16, 10.9, max_lines=3)
+    ty += 11
+    ty = para(x + 8, ty, story["headline"], F(SERIF_B, 12.5), w - 16, 13, max_lines=2)
+    para(x + 8, ty + 1, story["body"], F(SANS, 8.8), w - 16, 10, max_lines=3)
 
 
 def briefs_and_footer(y):
@@ -457,7 +531,6 @@ def briefs_and_footer(y):
     per = (len(BRIEFS) + cols - 1) // cols
     colw = 996 / cols
     f_num = F(SANS_B, 9.5)
-    f_txt = F(SANS, 9.5)
     top = y + 22
     for c in range(cols):
         cx = 14 + c * colw
@@ -467,22 +540,25 @@ def briefs_and_footer(y):
                 break
             place, txt, region, field = BRIEFS[idx]
             n = len(HEROES) + len(MIDS) + idx + 1
-            yy = top + r * 10.4
+            yy = top + r * 9.6
             text(cx, yy, f"{n}", f_num, fill=RED)
-            s = f"{place}: {txt}"
-            fs = f_txt
-            while tw(s, fs) > colw - 26 and fs.size > 7 * S:
-                fs = ImageFont.truetype(SANS, fs.size - S)
-            text(cx + 20, yy, s, fs)
-    fy = top + per * 10.4 + 3
-    rect(14, fy, 996, 1024 - fy - 10, fill=(255, 253, 246), outline=RED, width=1.2)
-    text(22, fy + 5, "DATE CHECK - HOW WE KNOW, AND WHAT WE LEFT OUT",
-         F(SANS_B, 9.5), fill=RED)
+            lead = f"{field} - {place}: "
+            size = 8.8
+            while size > 7.2 and (tw(lead, F(SANS_B, size)) +
+                                  tw(txt, F(SANS, size))) > colw - 28:
+                size -= 0.4
+            text(cx + 20, yy, lead, F(SANS_B, size))
+            text(cx + 20 + tw(lead, F(SANS_B, size)), yy, txt, F(SANS, size))
+    fy = top + per * 9.6 + 5
+    rect(14, fy, 996, 1024 - fy - 10, fill=(255, 253, 246), outline=RED, width=1.5)
+    rect(22, fy + 5, 92, 14, fill=RED)
+    text(29, fy + 7.5, "DATE CHECK", F(SANS_B, 9.5), fill=(255, 255, 255))
+    text(122, fy + 7, "HOW WE KNOW, AND WHAT WE LEFT OUT", F(SANS_B, 9.5), fill=RED)
     px = 468
     for lab in ["CONFIRMED", "OFFICIAL", "REPORTED", "CLAIM", "TODAY"]:
-        px += tag_chip(px, fy + 4, lab) + 5
-    text(px + 3, fy + 6.5, "= the tag on every card", F(SANS_I, 8.5), fill=MUTED)
-    para(22, fy + 19, DATE_CHECK, F(SANS, 8.5), 980, 10.5)
+        px += tag_chip(px, fy + 5, lab) + 5
+    text(px + 3, fy + 7.5, "= the tag on every card", F(SANS_I, 8.5), fill=MUTED)
+    para(22, fy + 24, DATE_CHECK, F(SANS, 9), 980, 10.5)
     return fy
 
 
@@ -491,25 +567,26 @@ def main():
     y = header(total, regions, fields)
     hw = (996 - 16) / 3
     for i, story in enumerate(HEROES):
-        hero_card(14 + i * (hw + 8), y, hw, 258, story, i + 1)
-    y += 266
+        hero_card(14 + i * (hw + 8), y, hw, 234, story, i + 1)
+    y += 240
     mw = (996 - 24) / 4
-    mh = 118
+    mh = 106
     for r in range(2):
         for c in range(4):
             idx = r * 4 + c
-            mid_card(14 + c * (mw + 8), y + r * (mh + 5), mw, mh, MIDS[idx], 4 + idx)
-    y += 2 * (mh + 5) + 1
-    # third mid row: 3 cards + map
+            mid_card(14 + c * (mw + 8), y + r * (mh + 4), mw, mh, MIDS[idx], 4 + idx)
+    y += 2 * (mh + 4) + 1
+    # third mid row: 3 cards + a full-height map panel
+    mh3 = 128
     for c in range(3):
         idx = 8 + c
-        mid_card(14 + c * (mw + 8), y, mw, mh, MIDS[idx], 4 + idx)
+        mid_card(14 + c * (mw + 8), y, mw, mh3, MIDS[idx], 4 + idx)
     mx = 14 + 3 * (mw + 8)
-    rect(mx, y, mw, mh, fill=CARD, outline=LINE)
-    text(mx + 8, y + 4, "WHERE IT HAPPENED", F(SANS_B, 9), fill=NAVY)
-    text(mx + 8, y + 15, "pins = pictured stories 1-14", F(SANS_I, 8), fill=MUTED)
-    draw_map(mx + 6, y + 27, mw - 12, mh - 33)
-    y += mh + 5
+    rect(mx, y, mw, mh3, fill=CARD, outline=LINE)
+    text(mx + 8, y + 5, "WHERE IT HAPPENED", F(SANS_B, 9.5), fill=NAVY)
+    text(mx + 8, y + 17, "pins = pictured stories 1-14", F(SANS_I, 8.5), fill=MUTED)
+    draw_map(mx + 6, y + 29, mw - 12, mh3 - 35)
+    y += mh3 + 6
     briefs_and_footer(y)
     out = img.resize((1024, 1024), Image.LANCZOS)
     out = out.quantize(colors=256, method=Image.MEDIANCUT)

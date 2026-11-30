@@ -1,7 +1,11 @@
-# Story data for the Sunday 29 November 2026 page.
-# Every story happened, or was first reported, on Sunday 29 November 2026
-# in some time zone. Saturday events appear only through a Sunday
-# development, and the card says what that development is.
+# Story data for the Sunday 29 November 2026 page, v8 (results edition).
+# Every pictured story happened, or was first reported, on Sunday
+# 29 November 2026 in some time zone. Four Saturday 28 November events
+# that earlier editions pictured (Taiwan's vote, Victoria's election,
+# the Moe Bye wedding strike, the Kunar school blast) are now named in
+# the DATE CHECK as exclusions; Taiwan appears only through Sunday's
+# Beijing-Taipei exchange. Spain is carried as the near-final official
+# count: PP 132, PSOE 116, Vox 52, PP+Vox 184 of 350, turnout 79.52%.
 # tag: CONFIRMED (official count or several outlets), OFFICIAL (an
 # authority's own word), REPORTED (one outlet or witnesses),
 # CLAIM (one side's word, unverified), TODAY (happening today, no result).
@@ -9,14 +13,14 @@
 HEROES = [
     {
         "place": "MADRID", "field": "ELECTION", "region": "EUROPE",
-        "tag": "REPORTED", "scene": "spain", "banner": "RIGHT BLOC PROJECTED AT 187-195 SEATS",
-        "headline": "Spain votes in a snap election the far right may decide",
-        "body": ("38.7 million voters choose 350 Congress seats; 176 make a "
-                 "majority. Final polls: PP 31.5%, Socialists 29%, Vox 18%."),
-        "why": "A PP-Vox win puts the far right in government for the first time since Franco.",
-        "source": "EL PAIS - REUTERS",
-        "bar": [("PP 31.5%", 31.5, "#1d4e89"), ("PSOE 29%", 29.0, "#c0272d"),
-                ("Vox 18%", 18.0, "#3f7a3a"), ("others", 21.5, "#b9ac93")],
+        "tag": "OFFICIAL", "scene": "spain", "banner": "PP+VOX 184 OF 350 - MAJORITY IS 176",
+        "headline": "Spain's right wins a majority; Sanchez concedes",
+        "body": ("Near-final Interior Ministry count: PP 132 seats, "
+                 "Socialists 116, Vox 52 - 184 for the right bloc. "
+                 "Turnout 79.52%, up from 66.59% in 2023."),
+        "why": "The far right enters government in Madrid for the first time since Franco; Feijoo is set to be PM.",
+        "source": "INTERIOR MINISTRY - EFE",
+        "bar": None,
     },
     {
         "place": "STRAIT OF HORMUZ", "field": "WAR", "region": "MIDDLE EAST",
@@ -30,27 +34,19 @@ HEROES = [
         "bar": None,
     },
     {
-        "place": "TAIPEI", "field": "ELECTION", "region": "EAST ASIA",
-        "tag": "CONFIRMED", "scene": "taiwan", "banner": "KMT 11 - DPP 10",
-        "headline": "Final count: KMT keeps Taipei, DPP doubles its map",
-        "body": ("Count finished overnight: KMT 11 of 22 posts, DPP 10, one "
-                 "independent. Chiang holds Taipei, 781,312 votes (53.7%)."),
-        "why": "The 'nuclear-free homeland' policy ends; the DPP's best local night in a decade.",
-        "source": "CEC FINAL TALLY - CNA",
-        "bar": [("YES 7,434,677", 62.0, "#3f7a3a"), ("NO 4,557,768", 38.0, "#c0272d")],
+        "place": "KYIV", "field": "DIPLOMACY", "region": "E. EUROPE",
+        "tag": "REPORTED", "scene": "zelensky", "banner": "CEASEFIRE OFFER ON THE FRONT LINE",
+        "headline": "Zelensky offers a ceasefire on the front line",
+        "body": ("In an Al Jazeera interview published Sunday: Ukraine is "
+                 "ready to stop at the current line of contact and talk, "
+                 "without recognising Russian rule of occupied land."),
+        "why": "Trump called the readiness 'progress' the same day.",
+        "source": "AL JAZEERA - RFE/RL",
+        "bar": None,
     },
 ]
 
 MIDS = [
-    {
-        "place": "MELBOURNE", "field": "ELECTION", "region": "OCEANIA",
-        "tag": "CONFIRMED", "scene": "melbourne", "banner": "LABOR OUT",
-        "headline": "Coalition wins Victoria; Wilson, 36, to be premier",
-        "body": ("Sunday's count confirms the landslide: the Coalition passes "
-                 "50 of 88 seats; Labor falls from 54 toward single digits "
-                 "after 12 years. Premier Carroll lost his own seat."),
-        "source": "ABC - AAP",
-    },
     {
         "place": "HERZLIYA", "field": "POLITICS", "region": "MIDDLE EAST",
         "tag": "REPORTED", "scene": "herzliya", "banner": "TALKS END - NO DEAL",
@@ -61,22 +57,13 @@ MIDS = [
         "source": "CNN - REUTERS",
     },
     {
-        "place": "MOE BYE", "field": "WAR", "region": "SE ASIA",
-        "tag": "REPORTED", "scene": "moebye", "banner": "21 KILLED",
-        "headline": "Strikes kill 21 at a wedding; 60 dead in three days",
-        "body": ("Rescuers confirm 21 dead, five of them children, at a "
-                 "wedding house readied on Saturday; a market and a school "
-                 "were also hit in three days of raids."),
-        "source": "AFP - BBC",
-    },
-    {
-        "place": "ASADABAD", "field": "DISASTER", "region": "S. ASIA",
-        "tag": "CONFIRMED", "scene": "kunar", "banner": "10 DEAD - 110 HURT",
-        "headline": "School blast toll stands at 10 dead, 110 hurt in Kunar",
-        "body": ("The mining-explosives depot that blew up beside the school "
-                 "on Saturday is blamed on negligence; most victims are "
-                 "children, 15 still in hospital."),
-        "source": "AP",
+        "place": "KOHLU", "field": "ATTACK", "region": "S. ASIA",
+        "tag": "CONFIRMED", "scene": "kohlu", "banner": "11 KILLED",
+        "headline": "Gunmen kill 11 coal miners in Balochistan",
+        "body": ("Gunmen stopped two trucks carrying Chamalang mine workers "
+                 "near Kohlu on Sunday and shot 11 dead; the drivers were "
+                 "freed. No group has claimed it, police say."),
+        "source": "REUTERS - AL JAZEERA",
     },
     {
         "place": "KYIV", "field": "WAR", "region": "E. EUROPE",
@@ -106,12 +93,30 @@ MIDS = [
     },
     {
         "place": "BOLOGNA", "field": "TENNIS", "region": "EUROPE",
-        "tag": "TODAY", "scene": "bologna", "banner": "FINAL TODAY",
-        "headline": "Spain face Italy in today's Davis Cup final",
-        "body": ("Alcaraz led Spain past Britain 2-0 in the semi-final; "
-                 "hosts Italy chase a fourth straight title in Bologna, "
-                 "unbeaten in the cup for 1,172 days."),
-        "source": "ATP - DAVIS CUP",
+        "tag": "CONFIRMED", "scene": "bologna", "banner": "ITALY CHAMPIONS 2-1",
+        "headline": "Italy beat Spain 2-1 for a fourth straight Davis Cup",
+        "body": ("Musetti beat Jodar, Alcaraz levelled past Cobolli, then "
+                 "Musetti and Vavassori took the deciding doubles 6-2 7-5 "
+                 "in Bologna."),
+        "source": "REUTERS - ATP",
+    },
+    {
+        "place": "LUSAIL", "field": "MOTOR RACING", "region": "MIDDLE EAST",
+        "tag": "CONFIRMED", "scene": "lusail", "banner": "ANTONELLI WINS",
+        "headline": "Antonelli wins the Qatar GP; Russell second",
+        "body": ("Antonelli's 10th win of 2026, by 31.476s: Russell 2nd "
+                 "after a debris-hit stop, Piastri 3rd, Verstappen 4th and "
+                 "confirmed as championship runner-up."),
+        "source": "REUTERS - F1",
+    },
+    {
+        "place": "TAIPEI", "field": "DIPLOMACY", "region": "EAST ASIA",
+        "tag": "OFFICIAL", "scene": "taipei", "banner": "SUNDAY: BEIJING REPLIES",
+        "headline": "Beijing answers Taiwan's vote; Taipei replies",
+        "body": ("Sunday: Beijing's Taiwan Affairs Office answers "
+                 "Saturday's local vote (KMT 11 of 22 posts, DPP 10); "
+                 "Taipei's Mainland Affairs Council replies the same day."),
+        "source": "TAO - MAC",
     },
     {
         "place": "CAPE CANAVERAL", "field": "SPACE", "region": "WORLD",
@@ -143,7 +148,7 @@ MIDS = [
 BRIEFS = [
     ("Moscow", "1,246 Ukrainian drones downed, Russia claims (Reuters)", "E. EUROPE", "WAR"),
     ("Krasnodar", "Kyiv's drones hit a Russian refinery overnight (Reuters)", "E. EUROPE", "WAR"),
-    ("Lusail", "Russell on Qatar GP pole, race tonight (FIA)", "MIDDLE EAST", "MOTOR RACING"),
+    ("Inner Mongolia", "Shenzhou-23 lands 21:21 UTC; Hong Kong's first astronaut home (CGTN)", "EAST ASIA", "SPACE"),
     ("Petropavlovsk", "M6.7 quake off Kamchatka at 01:15, no tsunami (USGS)", "EAST ASIA", "EARTHQUAKE"),
     ("Tirana", "protest toll rises to 47 injured (AP)", "E. EUROPE", "UNREST"),
     ("Tbilisi", "two years of pro-EU protests marked (AFP)", "CAUCASUS", "PROTEST"),
@@ -174,38 +179,44 @@ BRIEFS = [
     ("Accra", "Ghana women beat Ecuador 2-1 in World Cup play-off (FIFA)", "AFRICA", "FOOTBALL"),
     ("Comrat", "Gagauzia votes in a governor runoff (Wire reports)", "E. EUROPE", "ELECTION"),
     ("Cupertino", "OpenAI countersues Apple over trade secrets (Reuters)", "N. AMERICA", "TECH"),
+    ("Vienna", "OPEC+ puts off 2027 output levels to June (Reuters)", "EUROPE", "ENERGY"),
+    ("Kinshasa", "Ebola deaths pass 6,000 in DR Congo: 6,025 dead (AFP)", "AFRICA", "HEALTH"),
+    ("Manila", "burst tyres shut NAIA's main runway for hours; 13 flights diverted (Rappler)", "SE ASIA", "AVIATION"),
 ]
 
 NUMBERS = [
-    ("38.7M", "Spaniards vote today"),
-    ("7,434,677", "yes votes, Taiwan referendum"),
-    ("11 of 22", "Taiwan posts taken by the KMT"),
-    ("10 - 110", "dead and hurt in Kunar"),
-    ("21", "killed at the Myanmar wedding"),
+    ("184", "PP+Vox of 350 seats"),
+    ("79.52%", "turnout in Spain"),
+    ("2-1", "Italy win the Davis Cup"),
+    ("11", "miners killed in Kohlu"),
+    ("6,025", "Ebola deaths, DR Congo"),
     ("6.7", "magnitude, Kamchatka quake"),
 ]
 
 TIMELINE = [
-    ("00:30", "Taiwan final count in"),
     ("01:15", "Kamchatka M6.7"),
-    ("04:17", "Okinawa M5.0"),
     ("08:00", "Spain's polls open"),
-    ("14:00", "Davis Cup final"),
-    ("16:00", "Qatar Grand Prix"),
+    ("09:08", "Zelensky offer airs"),
+    ("13:00", "OPEC+ meets"),
+    ("15:47", "Cygnus lifts off"),
     ("19:00", "Spain's polls close"),
+    ("21:21", "Shenzhou-23 lands"),
 ]
 
 DATE_CHECK = (
-    "Left out, dated: the Hormuz drone strike (Thu 26 Nov); the Benghazi boat and "
-    "Kenya's verdict (Fri 27 Nov). Two drone numbers kept apart: Kyiv counts 162 "
-    "launched at Ukraine; Moscow claims 1,246 downed the other way. Still to come, "
-    "never guessed: Spain's result, the Davis Cup, the Qatar GP."
+    "Left out, dated: Taiwan's vote, Victoria's election, the Moe Bye wedding "
+    "strike and the Kunar school blast were all Saturday 28 November - only "
+    "Sunday's Beijing-Taipei exchange is carried here. Also out: the Hormuz "
+    "drone strike (Thu 26 Nov); the Benghazi boat and Kenya's verdict (Fri 27 "
+    "Nov). Drone counts kept apart: Kyiv's 162 launched; Moscow's 1,246 "
+    "claimed downed. Still to come, never guessed: Spain's definitive count; "
+    "Taiwan's winners are formally listed on 4 December."
 )
 
 # Map pins for pictured stories 1..14: (x, y) on a 300x150 equirect-ish map.
 PINS = {
-    1: (0.465, 0.29), 2: (0.575, 0.37), 3: (0.815, 0.43), 4: (0.885, 0.82),
-    5: (0.550, 0.34), 6: (0.725, 0.48), 7: (0.685, 0.40), 8: (0.525, 0.24),
-    9: (0.555, 0.42), 10: (0.475, 0.26), 11: (0.485, 0.275), 12: (0.235, 0.33),
+    1: (0.465, 0.29), 2: (0.59, 0.355), 3: (0.520, 0.235), 4: (0.550, 0.34),
+    5: (0.665, 0.42), 6: (0.552, 0.262), 7: (0.555, 0.42), 8: (0.475, 0.26),
+    9: (0.485, 0.275), 10: (0.552, 0.405), 11: (0.815, 0.43), 12: (0.235, 0.33),
     13: (0.240, 0.62), 14: (0.530, 0.385),
 }
